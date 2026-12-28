@@ -377,3 +377,33 @@
 @media(prefers-reduced-motion:reduce){
   .new-drop-grid .new-drop-card{transition:none!important;}
 }
+
+
+/* THE FEED — side-only overlap; keep the featured card isolated. */
+.new-drop-grid .new-drop-card{
+  margin-left:0 !important;
+}
+.new-drop-grid .new-drop-card.is-active{
+  z-index:120 !important;
+}
+@media(max-width:800px){
+  .new-drop-carousel{
+    overflow:hidden;
+    padding-bottom:48px;
+  }
+  .new-drop-grid{
+    gap:14px;
+    padding:38px max(16px, calc((100vw - min(58vw, 200px))/2)) 50px;
+    touch-action:pan-y pinch-zoom;
+  }
+  .new-drop-grid .new-drop-card{
+    flex-basis:min(58vw,200px);
+    border-radius:14px;
+  }
+  .new-drop-grid .new-drop-card.is-active{
+    transform:translateX(0) translateZ(42px) rotateY(0deg) scale(1.04);
+  }
+  .new-drop-grid.is-dragging .new-drop-card{
+    transition:none !important;
+  }
+}
