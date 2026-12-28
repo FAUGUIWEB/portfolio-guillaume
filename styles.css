@@ -734,36 +734,37 @@
 }
 
 
-/* ARCHIVES — oversized title used as a quiet background watermark. */
+/* ARCHIVES — oversized title deeply layered behind the project stack. */
 .archives-section{
   isolation:isolate;
 }
 .archives-section .section-title{
   position:absolute;
   z-index:0;
-  top:34px;
+  top:18px;
   left:50%;
   width:100%;
   margin:0;
-  padding:0 12px;
+  padding:0 8px;
   transform:translateX(-50%);
   text-align:center;
   white-space:nowrap;
-  font-size:clamp(76px,17vw,230px);
-  line-height:.9;
-  letter-spacing:-.075em;
-  color:rgba(255,255,255,.075);
+  font-size:clamp(120px,25vw,360px);
+  line-height:.82;
+  letter-spacing:-.085em;
+  color:rgba(255,255,255,.065);
   opacity:1;
   pointer-events:none;
   user-select:none;
 }
 .archives-section .grid{
+  position:relative;
   z-index:1;
 }
 @media(max-width:700px){
   .archives-section .section-title{
-    top:42px;
-    font-size:clamp(64px,18vw,120px);
-    letter-spacing:-.07em;
+    top:34px;
+    font-size:clamp(88px,25vw,180px);
+    letter-spacing:-.08em;
   }
 }
