@@ -473,7 +473,7 @@ const modal =
 
           if (!pointerDown && timestamp > resumeAt) {
             // Integrate a damped velocity for continuous autoplay and fluid wheel momentum.
-            const targetHoverVelocity = hoverDirection * 230;
+            const targetHoverVelocity = Math.sign(hoverDirection) * Math.pow(Math.abs(hoverDirection), 0.62) * 820;
             hoverVelocity += (targetHoverVelocity - hoverVelocity) * (1 - Math.exp(-5.5 * dt));
             newDropGrid.scrollLeft += (speed + wheelVelocity + hoverVelocity) * dt;
             wheelVelocity *= Math.exp(-5.2 * dt);
@@ -492,10 +492,13 @@ const modal =
         const moveByCard = direction => {
           const card = newDropGrid.querySelector(".new-drop-card");
           const amount = card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(newDropGrid).columnGap) || 0) : 260;
-          newDropGrid.scrollLeft += direction * amount;
-          normalizeLoop();
-          updateActiveCard();
-          resumeAt = performance.now() + 700;
+          // Let the browser animate the actual scroll; active-card styling then
+          // eases naturally as the next post reaches the center.
+          resumeAt = performance.now() + 1050;
+          newDropGrid.scrollTo({
+            left: newDropGrid.scrollLeft + direction * amount,
+            behavior: "smooth"
+          });
         };
         document.getElementById("newDropPrev")?.addEventListener("click", () => moveByCard(-1));
         document.getElementById("newDropNext")?.addEventListener("click", () => moveByCard(1));
@@ -509,9 +512,9 @@ const modal =
           const leftDistance = event.clientX - rect.left;
           const rightDistance = rect.right - event.clientX;
           if (leftDistance >= 0 && leftDistance < edgeZone) {
-            hoverDirection = -Math.pow(1 - leftDistance / edgeZone, 1.15);
+            hoverDirection = -Math.pow(1 - leftDistance / edgeZone, 0.72);
           } else if (rightDistance >= 0 && rightDistance < edgeZone) {
-            hoverDirection = Math.pow(1 - rightDistance / edgeZone, 1.15);
+            hoverDirection = Math.pow(1 - rightDistance / edgeZone, 0.72);
           } else {
             hoverDirection = 0;
           }
