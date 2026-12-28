@@ -413,7 +413,13 @@ const modal =
 
         requestAnimationFrame(() => {
           measureLoop();
-          newDropGrid.scrollLeft = loopWidth;
+          // Start with the first original post centered in the visible carousel,
+          // rather than aligning its left edge with the viewport.
+          const firstCard = originalCards[0];
+          const centerOffset = firstCard
+            ? (newDropGrid.clientWidth - firstCard.getBoundingClientRect().width) / 2
+            : 0;
+          newDropGrid.scrollLeft = Math.max(0, loopWidth - centerOffset);
           updateActiveCard();
         });
 
