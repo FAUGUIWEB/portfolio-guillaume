@@ -368,24 +368,22 @@
 }
 
 
-/* ARCHIVES — clean vertical video stack. All frames stay 16:9. */
+/* ARCHIVES — vertical vinyl crate, viewed from above at an angle. */
 .archives-section{
   padding:34px 5vw 90px;
   overflow:visible;
 }
-.archives-section .section-title{
-  margin-bottom:30px;
-}
+.archives-section .section-title{margin-bottom:30px}
 .archives-section .grid{
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:0;
   width:100%;
-  padding:150px 12px 110px;
+  padding:170px 12px 135px;
   overflow:visible;
-  perspective:1200px;
-  perspective-origin:50% 8%;
+  perspective:1450px;
+  perspective-origin:50% 0%;
   transform-style:preserve-3d;
 }
 .archives-section .project{
@@ -393,14 +391,15 @@
   display:block;
   flex:0 0 auto;
   width:min(72vw,520px);
-  margin:0 0 -148px;
+  margin:0 0 -198px;
   overflow:visible;
   opacity:1;
   isolation:isolate;
-  transform:rotateX(48deg);
-  transform-origin:center bottom;
+  transform:rotateX(52deg);
+  transform-origin:center top;
   transform-style:preserve-3d;
-  transition:transform .42s cubic-bezier(.2,.7,.2,1);
+  transition:transform .42s cubic-bezier(.2,.72,.2,1);
+  cursor:pointer;
 }
 .archives-section .project:nth-child(1){z-index:1}
 .archives-section .project:nth-child(2){z-index:2}
@@ -417,9 +416,9 @@
   height:auto;
   overflow:hidden;
   background:#080808;
-  border:1px solid rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.18);
   border-radius:5px;
-  box-shadow:0 12px 30px rgba(0,0,0,.38);
+  box-shadow:0 14px 34px rgba(0,0,0,.42);
 }
 .archives-section .thumbnail{
   display:block;
@@ -427,49 +426,52 @@
   height:100%;
   aspect-ratio:16 / 9;
   object-fit:contain;
-  filter:grayscale(1) brightness(.82) contrast(1.05);
-  transition:filter .35s ease;
+  filter:grayscale(1) brightness(.78) contrast(1.06);
+  transition:filter .3s ease;
 }
+.archives-section .project:hover,
 .archives-section .project.is-hovered,
 .archives-section .project:focus-visible{
-  z-index:20;
-  transform:translateY(-46px) rotateX(48deg);
+  z-index:100;
+  transform:translateY(-48px) translateZ(24px) rotateX(52deg);
 }
+.archives-section .project:hover .thumbnail,
 .archives-section .project.is-hovered .thumbnail,
 .archives-section .project:focus-visible .thumbnail{
-  filter:grayscale(0) brightness(1.08) saturate(1.08);
+  filter:grayscale(0) brightness(1.06) saturate(1.08);
 }
 .archives-section .project-info{
   position:absolute;
   left:-8%;
   right:-8%;
-  bottom:calc(100% + 18px);
+  bottom:calc(100% + 17px);
   margin:0;
   padding:0 8px;
   text-align:center;
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transform:rotateX(-48deg) translateY(8px);
+  transform:rotateX(-52deg) translateY(9px);
   transform-origin:center bottom;
-  transition:opacity .24s ease,transform .3s ease,visibility .24s ease;
+  transition:opacity .22s ease,transform .28s ease,visibility .22s ease;
   z-index:2;
 }
+.archives-section .project:hover .project-info,
 .archives-section .project.is-hovered .project-info,
 .archives-section .project:focus-visible .project-info{
   opacity:1;
   visibility:visible;
-  transform:rotateX(-48deg) translateY(0);
+  transform:rotateX(-52deg) translateY(0);
 }
 .archives-section .project-title{
   color:#fff;
   font-size:clamp(20px,2.2vw,27px);
   line-height:1;
-  text-shadow:0 2px 14px rgba(0,0,0,.9);
+  text-shadow:0 2px 14px rgba(0,0,0,.95);
 }
 .archives-section .project-client{
   margin-top:5px;
-  color:rgba(255,255,255,.88);
+  color:rgba(255,255,255,.9);
   font-size:10px;
 }
 .archives-section .project-tag{
@@ -478,65 +480,60 @@
   padding:4px 8px;
   color:#fff;
   font-size:8px;
-  background:rgba(0,0,0,.62);
-  border:1px solid rgba(255,255,255,.2);
+  background:rgba(0,0,0,.68);
+  border:1px solid rgba(255,255,255,.22);
   border-radius:20px;
 }
 @media(max-width:900px){
-  .archives-section .grid{padding-top:132px;perspective:1050px}
-  .archives-section .project{width:min(78vw,440px);margin-bottom:-126px;transform:rotateX(44deg)}
+  .archives-section .grid{padding-top:145px;perspective:1250px}
+  .archives-section .project{
+    width:min(78vw,440px);
+    margin-bottom:-166px;
+    transform:rotateX(50deg);
+  }
+  .archives-section .project:hover,
   .archives-section .project.is-hovered,
-  .archives-section .project:focus-visible{transform:translateY(-38px) rotateX(44deg)}
-  .archives-section .project-info{transform:rotateX(-44deg) translateY(8px)}
+  .archives-section .project:focus-visible{
+    transform:translateY(-40px) translateZ(18px) rotateX(50deg);
+  }
+  .archives-section .project-info{transform:rotateX(-50deg) translateY(8px)}
+  .archives-section .project:hover .project-info,
   .archives-section .project.is-hovered .project-info,
-  .archives-section .project:focus-visible .project-info{transform:rotateX(-44deg) translateY(0)}
+  .archives-section .project:focus-visible .project-info{
+    transform:rotateX(-50deg) translateY(0);
+  }
 }
 @media(max-width:700px){
   .archives-section{padding-left:4vw;padding-right:4vw;padding-bottom:58px}
-  .archives-section .grid{padding:110px 8px 65px;perspective:900px}
-  .archives-section .project{width:min(88vw,380px);margin-bottom:-108px;transform:rotateX(40deg)}
+  .archives-section .grid{padding:118px 8px 82px;perspective:1050px}
+  .archives-section .project{
+    width:min(88vw,380px);
+    margin-bottom:-145px;
+    transform:rotateX(47deg);
+  }
+  .archives-section .project:hover,
   .archives-section .project.is-hovered,
-  .archives-section .project:focus-visible{transform:translateY(-30px) rotateX(40deg)}
-  .archives-section .project-info{left:-3%;right:-3%;bottom:calc(100% + 13px);transform:rotateX(-40deg) translateY(7px)}
+  .archives-section .project:focus-visible{
+    transform:translateY(-32px) translateZ(14px) rotateX(47deg);
+  }
+  .archives-section .project-info{
+    left:-3%;
+    right:-3%;
+    bottom:calc(100% + 12px);
+    transform:rotateX(-47deg) translateY(7px);
+  }
+  .archives-section .project:hover .project-info,
   .archives-section .project.is-hovered .project-info,
-  .archives-section .project:focus-visible .project-info{transform:rotateX(-40deg) translateY(0)}
+  .archives-section .project:focus-visible .project-info{
+    transform:rotateX(-47deg) translateY(0);
+  }
 }
 @media(hover:none){
   .archives-section .project-info{display:none}
-  .archives-section .project .thumbnail{filter:grayscale(.25) brightness(.95)}
+  .archives-section .project .thumbnail{filter:grayscale(.2) brightness(.94)}
 }
 @media(prefers-reduced-motion:reduce){
   .archives-section .project,
   .archives-section .thumbnail,
   .archives-section .project-info{transition:none!important}
-}
-
-
-/* ARCHIVES — reliable hover fallback, without moving neighboring projects. */
-.archives-section .project:hover,
-.archives-section .project:focus-visible{
-  z-index:20;
-  transform:translateY(-46px) rotateX(48deg);
-}
-.archives-section .project:hover .thumbnail,
-.archives-section .project:focus-visible .thumbnail{
-  filter:grayscale(0) brightness(1.08) saturate(1.08);
-}
-.archives-section .project:hover .project-info,
-.archives-section .project:focus-visible .project-info{
-  opacity:1;
-  visibility:visible;
-  transform:rotateX(-48deg) translateY(0);
-}
-@media(max-width:900px){
-  .archives-section .project:hover,
-  .archives-section .project:focus-visible{transform:translateY(-38px) rotateX(44deg)}
-  .archives-section .project:hover .project-info,
-  .archives-section .project:focus-visible .project-info{transform:rotateX(-44deg) translateY(0)}
-}
-@media(max-width:700px){
-  .archives-section .project:hover,
-  .archives-section .project:focus-visible{transform:translateY(-30px) rotateX(40deg)}
-  .archives-section .project:hover .project-info,
-  .archives-section .project:focus-visible .project-info{transform:rotateX(-40deg) translateY(0)}
 }
