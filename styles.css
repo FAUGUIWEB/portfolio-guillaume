@@ -725,3 +725,10 @@
     padding-left:23px;
   }
 }
+
+
+/* ARCHIVES: keep the hand cursor on the exposed area of the hovered sleeve. */
+.archives-section .grid.archive-clickable,
+.archives-section .grid.archive-clickable *{
+  cursor:pointer !important;
+}
