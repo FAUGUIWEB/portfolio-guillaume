@@ -1080,3 +1080,31 @@ img,video,svg{
     line-height:1.2;
   }
 }
+
+/* ARCHIVES mobile labels: plain left-aligned text, no red frame or marker. */
+@media (max-width:700px), (hover:none) and (pointer:coarse){
+  .archives-section .project-info,
+  .archives-section .project:hover .project-info,
+  .archives-section .project.is-hovered .project-info,
+  .archives-section .project:focus-visible .project-info{
+    justify-content:flex-start;
+    align-items:flex-start;
+    padding:8px 0 0;
+    border:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    border-radius:0;
+    text-align:left !important;
+  }
+  .archives-section .project-info::before,
+  .archives-section .project-info::after{
+    display:none !important;
+    content:none !important;
+  }
+  .archives-section .project-info *,
+  .archives-section .project-title,
+  .archives-section .project-client,
+  .archives-section .project-tag{
+    text-align:left !important;
+  }
+}
