@@ -994,11 +994,19 @@ img,video,svg{
 }
 
 
-/* ARCHIVES mobile: expose more of each sleeve and preserve reliable touch targets. */
+/* ARCHIVES mobile: more exposed image area and dependable touch targets. */
 @media (max-width:700px){
   .archives-section .project{
-    margin-bottom:-100px;
+    margin-bottom:-64px;
     touch-action:pan-y;
     cursor:pointer;
+    pointer-events:auto;
+  }
+  .archives-section .thumbnail-wrapper,
+  .archives-section .thumbnail{
+    pointer-events:auto;
+  }
+  .archives-section .project-info{
+    pointer-events:none;
   }
 }
