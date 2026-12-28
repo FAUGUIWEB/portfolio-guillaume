@@ -963,3 +963,33 @@
   .archives-section .project:hover,
   .archives-section .project:focus-visible{transform:translate3d(0,-12px,48px) rotateY(-3deg) rotateX(.4deg) rotateZ(-.35deg);}
 }
+
+
+/* ARCHIVES — shift the shared camera toward a clear overhead viewpoint. */
+.archives-section .grid{
+  perspective:1050px;
+  perspective-origin:50% 18%;
+}
+.archives-section .project:nth-child(1){transform:translate3d(-48px,0,48px) rotateY(-4deg) rotateX(17deg) rotateZ(-.45deg);}
+.archives-section .project:nth-child(2){transform:translate3d(-32px,0,32px) rotateY(-4deg) rotateX(17deg) rotateZ(-.45deg);}
+.archives-section .project:nth-child(3){transform:translate3d(-16px,0,16px) rotateY(-4deg) rotateX(17deg) rotateZ(-.45deg);}
+.archives-section .project:nth-child(4){transform:translate3d(0,0,0) rotateY(-4deg) rotateX(17deg) rotateZ(-.45deg);}
+.archives-section .project:nth-child(5){transform:translate3d(16px,0,-16px) rotateY(-4deg) rotateX(17deg) rotateZ(-.45deg);}
+.archives-section .project:nth-child(6){transform:translate3d(32px,0,-32px) rotateY(-4deg) rotateX(17deg) rotateZ(-.45deg);}
+.archives-section .project:nth-child(7){transform:translate3d(48px,0,-48px) rotateY(-4deg) rotateX(17deg) rotateZ(-.45deg);}
+.archives-section .project:hover,
+.archives-section .project:focus-visible{
+  transform:translate3d(0,-22px,110px) rotateY(-4deg) rotateX(17deg) rotateZ(-.45deg);
+}
+@media(max-width:700px){
+  .archives-section .grid{perspective:850px;perspective-origin:50% 20%;}
+  .archives-section .project:nth-child(1){transform:translate3d(-24px,0,24px) rotateY(-3deg) rotateX(13deg) rotateZ(-.35deg);}
+  .archives-section .project:nth-child(2){transform:translate3d(-16px,0,16px) rotateY(-3deg) rotateX(13deg) rotateZ(-.35deg);}
+  .archives-section .project:nth-child(3){transform:translate3d(-8px,0,8px) rotateY(-3deg) rotateX(13deg) rotateZ(-.35deg);}
+  .archives-section .project:nth-child(4){transform:translate3d(0,0,0) rotateY(-3deg) rotateX(13deg) rotateZ(-.35deg);}
+  .archives-section .project:nth-child(5){transform:translate3d(8px,0,-8px) rotateY(-3deg) rotateX(13deg) rotateZ(-.35deg);}
+  .archives-section .project:nth-child(6){transform:translate3d(16px,0,-16px) rotateY(-3deg) rotateX(13deg) rotateZ(-.35deg);}
+  .archives-section .project:nth-child(7){transform:translate3d(24px,0,-24px) rotateY(-3deg) rotateX(13deg) rotateZ(-.35deg);}
+  .archives-section .project:hover,
+  .archives-section .project:focus-visible{transform:translate3d(0,-12px,48px) rotateY(-3deg) rotateX(13deg) rotateZ(-.35deg);}
+}
