@@ -687,11 +687,15 @@ const modal =
       });
       archivesGrid.addEventListener("pointerleave", () => setArchiveHover(null));
       archivesGrid.addEventListener("click", event => {
-        // The hovered card has already been resolved before its lift animation
-        // changes its bounding box. Prefer it over recalculating after the lift.
-        const card = activeArchiveCard || event.target.closest(".project");
+        // On touch screens, resolve the sleeve from the exposed strip under
+        // the finger; overlapping cards otherwise route taps to the top card.
+        const touchMode = window.matchMedia("(hover: none)").matches;
+        const card = touchMode
+          ? (getArchiveCardAt(event.clientX, event.clientY) || event.target.closest(".project"))
+          : (activeArchiveCard || getArchiveCardAt(event.clientX, event.clientY) || event.target.closest(".project"));
         if (!card || !archivesGrid.contains(card)) return;
         event.preventDefault();
+        event.stopPropagation();
         event.stopImmediatePropagation();
         if (typeof card.onclick === "function") card.onclick.call(card, event);
       }, true);
