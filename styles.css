@@ -334,3 +334,46 @@
     transform:translateX(0) translateZ(38px) rotateY(0deg) scale(1.06);
   }
 }
+
+
+/* THE FEED — stronger lateral overlap and reliable touch behavior. */
+.new-drop-grid{
+  position:relative;
+  isolation:isolate;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-padding-inline:0;
+}
+.new-drop-grid .new-drop-card{
+  will-change:transform;
+  transition:transform .48s cubic-bezier(.2,.7,.2,1),opacity .48s ease,filter .48s ease;
+}
+.new-drop-grid .new-drop-card.is-active{
+  z-index:120 !important;
+  transform:translateX(0) translateZ(90px) rotateY(0deg) scale(1.10);
+}
+@media(max-width:800px){
+  .new-drop-carousel{
+    overflow:hidden;
+    perspective:900px;
+    padding-left:0;
+    padding-right:0;
+  }
+  .new-drop-grid{
+    gap:12px;
+    padding:42px max(16px, calc((100vw - min(68vw, 230px))/2)) 56px;
+    touch-action:pan-y pinch-zoom;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .new-drop-grid .new-drop-card{
+    flex-basis:min(68vw,230px);
+    border-radius:16px;
+  }
+  .new-drop-grid .new-drop-card.is-active{
+    transform:translateX(0) translateZ(44px) rotateY(0deg) scale(1.06);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .new-drop-grid .new-drop-card{transition:none!important;}
+}
