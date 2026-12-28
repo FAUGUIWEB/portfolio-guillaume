@@ -78,3 +78,24 @@
 @media(prefers-reduced-motion:reduce){
   .new-drop-card,.new-drop-card.is-active{transition:none!important;}
 }
+
+/* THE FEED — subtle cylindrical perspective */
+.new-drop-carousel{perspective:1150px;perspective-origin:50% 46%;overflow:visible;}
+.new-drop-grid{transform-style:preserve-3d;isolation:isolate;}
+.new-drop-card{
+  transform:perspective(900px) rotateY(var(--feed-rotate,0deg)) translateY(var(--feed-lift,0px)) scale(var(--feed-scale,.82));
+  opacity:var(--feed-opacity,.48);
+  filter:saturate(var(--feed-saturation,.78)) brightness(var(--feed-brightness,.82));
+  transform-origin:center center;
+  backface-visibility:hidden;
+}
+.new-drop-card.is-active{
+  transform:perspective(900px) rotateY(0deg) translateY(-4px) scale(1.13);
+  opacity:1;filter:saturate(1) brightness(1);z-index:4;
+}
+.new-drop-grid.is-dragging .new-drop-card{transition:none;}
+@media(max-width:800px){
+ .new-drop-carousel{perspective:900px;}
+ .new-drop-card.is-active{transform:perspective(900px) rotateY(0deg) translateY(-2px) scale(1.1);}
+}
+@media(prefers-reduced-motion:reduce){.new-drop-card{transform:none!important;}}
