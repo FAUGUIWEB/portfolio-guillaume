@@ -368,18 +368,19 @@
 }
 
 
-/* ARCHIVES — front view into a deep vinyl crate. The whole stack recedes away. */
+/* ARCHIVES — true top-down view into a deep record crate. */
 .archives-section{
   position:relative;
   padding:34px 5vw 110px;
   overflow:visible;
   perspective:1350px;
-  perspective-origin:50% 5%;
+  perspective-origin:50% 12%;
 }
 .archives-section .section-title{margin-bottom:30px}
 .archives-section .grid{
+  position:relative;
   display:flex;
-  flex-direction:column;
+  flex-direction:column-reverse;
   align-items:center;
   gap:0;
   width:100%;
@@ -388,6 +389,40 @@
   transform:rotateX(58deg);
   transform-origin:50% 0%;
   transform-style:preserve-3d;
+}
+.archives-section .grid::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:52px;
+  bottom:62px;
+  left:50%;
+  width:min(82vw,700px);
+  transform:translate3d(-50%,0,-32px);
+  pointer-events:none;
+  border:1px solid rgba(255,255,255,.14);
+  border-left:12px solid rgba(255,255,255,.065);
+  border-right:12px solid rgba(255,255,255,.065);
+  border-radius:8px;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.055),transparent 9%,transparent 91%,rgba(255,255,255,.055)),
+    linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.5));
+  box-shadow:inset 0 0 42px rgba(0,0,0,.82),0 24px 58px rgba(0,0,0,.34);
+}
+.archives-section .grid::after{
+  content:"";
+  position:absolute;
+  z-index:20;
+  left:50%;
+  bottom:52px;
+  width:min(84vw,720px);
+  height:16px;
+  transform:translate3d(-50%,0,24px);
+  pointer-events:none;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:3px;
+  background:linear-gradient(180deg,rgba(75,75,75,.9),rgba(12,12,12,.98));
+  box-shadow:0 12px 25px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.12);
 }
 .archives-section .project{
   position:relative;
@@ -404,14 +439,13 @@
   transition:transform .42s cubic-bezier(.2,.72,.2,1);
   cursor:pointer;
 }
-.archives-section .project:nth-child(1){z-index:1}
-.archives-section .project:nth-child(2){z-index:2}
-.archives-section .project:nth-child(3){z-index:3}
+.archives-section .project:nth-child(1){z-index:7;margin-bottom:0}
+.archives-section .project:nth-child(2){z-index:6}
+.archives-section .project:nth-child(3){z-index:5}
 .archives-section .project:nth-child(4){z-index:4}
-.archives-section .project:nth-child(5){z-index:5}
-.archives-section .project:nth-child(6){z-index:6}
-.archives-section .project:nth-child(7){z-index:7}
-.archives-section .project:last-child{margin-bottom:0}
+.archives-section .project:nth-child(5){z-index:3}
+.archives-section .project:nth-child(6){z-index:2}
+.archives-section .project:nth-child(7){z-index:1}
 .archives-section .thumbnail-wrapper{
   display:block;
   width:100%;
@@ -419,8 +453,8 @@
   height:auto;
   overflow:hidden;
   background:#080808;
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:5px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:4px;
   box-shadow:0 14px 34px rgba(0,0,0,.42);
 }
 .archives-section .thumbnail{
@@ -486,7 +520,10 @@
 @media(max-width:900px){
   .archives-section{perspective:1150px}
   .archives-section .grid{padding-top:135px;padding-bottom:150px;transform:rotateX(55deg)}
+  .archives-section .grid::before{width:min(92vw,560px)}
+  .archives-section .grid::after{width:min(94vw,580px)}
   .archives-section .project{width:min(78vw,440px);margin-bottom:-160px}
+  .archives-section .project:nth-child(1){margin-bottom:0}
   .archives-section .project:hover,
   .archives-section .project.is-hovered,
   .archives-section .project:focus-visible{transform:translate3d(0,-46px,82px)}
@@ -498,7 +535,10 @@
 @media(max-width:700px){
   .archives-section{padding-left:4vw;padding-right:4vw;padding-bottom:58px;perspective:950px}
   .archives-section .grid{padding:105px 8px 115px;transform:rotateX(50deg)}
+  .archives-section .grid::before{width:min(96vw,420px);top:38px;bottom:48px}
+  .archives-section .grid::after{width:min(97vw,430px);bottom:42px;height:12px}
   .archives-section .project{width:min(88vw,380px);margin-bottom:-132px}
+  .archives-section .project:nth-child(1){margin-bottom:0}
   .archives-section .project:hover,
   .archives-section .project.is-hovered,
   .archives-section .project:focus-visible{transform:translate3d(0,-35px,55px)}
