@@ -518,3 +518,77 @@
 @media(prefers-reduced-motion:reduce){
   .archives-section .project,.archives-section .thumbnail,.archives-section .project-info{transition:none!important}
 }
+
+
+/* ARCHIVES — project labels styled like the Showreel 2026 CTA. */
+.archives-section .project-info{
+  left:50%;
+  right:auto;
+  width:max-content;
+  max-width:min(90vw,520px);
+  padding:12px 20px 12px 31px;
+  border:1px solid rgba(255,80,70,.62);
+  border-radius:999px;
+  background:linear-gradient(115deg,rgba(255,255,255,.10),rgba(255,43,43,.16) 42%,rgba(8,8,8,.82));
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,43,43,.22),0 12px 35px rgba(0,0,0,.28);
+  transform:translate3d(-50%,9px,3px);
+}
+.archives-section .project-info::before{
+  content:"";
+  position:absolute;
+  left:14px;
+  top:50%;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--red);
+  box-shadow:0 0 12px rgba(255,43,43,.65);
+  transform:translateY(-50%);
+}
+.archives-section .project-info::after{
+  content:"";
+  position:absolute;
+  top:-40%;
+  left:-35%;
+  width:35%;
+  height:180%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent);
+  transform:skewX(-18deg);
+  pointer-events:none;
+  animation:showreelHotSweep 3.4s ease-in-out infinite;
+}
+.archives-section .project:hover .project-info,
+.archives-section .project.is-hovered .project-info,
+.archives-section .project:focus-visible .project-info{
+  transform:translate3d(-50%,0,3px);
+}
+.archives-section .project-title{
+  font-size:clamp(16px,1.7vw,21px);
+  line-height:1.05;
+  letter-spacing:.025em;
+  white-space:normal;
+}
+.archives-section .project-client{
+  margin-top:5px;
+  font-size:9px;
+  letter-spacing:.12em;
+  line-height:1.2;
+}
+.archives-section .project-tag{
+  margin-top:6px;
+  padding:3px 7px;
+  font-size:8px;
+  background:rgba(0,0,0,.38);
+  border-color:rgba(255,255,255,.18);
+}
+@media(max-width:600px){
+  .archives-section .project-info{
+    max-width:88vw;
+    padding:10px 15px 10px 27px;
+  }
+  .archives-section .project-info::before{left:11px;width:6px;height:6px}
+  .archives-section .project-title{font-size:15px}
+  .archives-section .project-client{font-size:8px}
+}
