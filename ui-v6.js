@@ -687,12 +687,15 @@ const modal =
       });
       archivesGrid.addEventListener("pointerleave", () => setArchiveHover(null));
       archivesGrid.addEventListener("click", event => {
-        // On touch screens, resolve the sleeve from the exposed strip under
-        // the finger; overlapping cards otherwise route taps to the top card.
-        const touchMode = window.matchMedia("(hover: none)").matches;
+        // On touch devices, trust the browser's hit-tested target. Geometric
+        // rectangle checks are unreliable when transformed sleeves overlap.
+        const touchMode = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+        const targetCard = event.target instanceof Element
+          ? event.target.closest(".project")
+          : null;
         const card = touchMode
-          ? (getArchiveCardAt(event.clientX, event.clientY) || event.target.closest(".project"))
-          : (activeArchiveCard || getArchiveCardAt(event.clientX, event.clientY) || event.target.closest(".project"));
+          ? targetCard
+          : (activeArchiveCard || targetCard || getArchiveCardAt(event.clientX, event.clientY));
         if (!card || !archivesGrid.contains(card)) return;
         event.preventDefault();
         event.stopPropagation();
