@@ -17,14 +17,65 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Guillaume Faucompré",
-      "url": "https://guillaumefaucompre.fr/",
-      "jobTitle": ["Monteur vidéo freelance", "Motion designer", "Social media video specialist"],
-      "description": "Monteur vidéo et motion designer freelance spécialisé dans la création de contenus vidéo pour les réseaux sociaux, les marques et les agences.",
-      "email": "faucompre.guillaume@gmail.com",
-      "address": {"@type": "PostalAddress", "addressLocality": "Lyon", "addressCountry": "FR"},
-      "knowsAbout": ["Montage vidéo", "Motion design", "Social media", "Instagram Reels", "TikTok", "YouTube Shorts", "Post-production", "Vidéo publicitaire"]
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://guillaumefaucompre.fr/#person",
+          "name": "Guillaume Faucompré",
+          "url": "https://guillaumefaucompre.fr/",
+          "mainEntityOfPage": "https://guillaumefaucompre.fr/",
+          "jobTitle": ["Monteur vidéo freelance", "Motion designer", "Social media video specialist"],
+          "description": "Monteur vidéo et motion designer freelance spécialisé dans la création et la post-production de vidéos pour les réseaux sociaux, les marques et les agences.",
+          "email": "faucompre.guillaume@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lyon",
+            "addressCountry": "FR"
+          },
+          "areaServed": [
+            {"@type": "City", "name": "Lyon"},
+            {"@type": "Country", "name": "France"}
+          ],
+          "sameAs": [
+            "https://www.instagram.com/gui.mov_/",
+            "https://www.linkedin.com/in/guillaume-faucompr%C3%A9-b18381105/"
+          ],
+          "knowsAbout": [
+            "Montage vidéo", "Motion design", "Social media",
+            "Instagram Reels", "TikTok", "YouTube Shorts",
+            "Post-production", "Vidéo publicitaire"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://guillaumefaucompre.fr/#website",
+          "url": "https://guillaumefaucompre.fr/",
+          "name": "Guillaume Faucompré — Portfolio",
+          "inLanguage": "fr-FR",
+          "publisher": {"@id": "https://guillaumefaucompre.fr/#person"}
+        },
+        {
+          "@type": "VideoObject",
+          "name": "Showreel 2026 — Guillaume Faucompré",
+          "description": "Bande démo de montage vidéo, motion design et création de contenus social media par Guillaume Faucompré.",
+          "thumbnailUrl": "https://img.youtube.com/vi/yKCNUTSjrXQ/hqdefault.jpg",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/yKCNUTSjrXQ",
+          "inLanguage": "fr-FR",
+          "publisher": {"@id": "https://guillaumefaucompre.fr/#person"}
+        },
+        {
+          "@type": "ItemList",
+          "name": "Sélection de réalisations vidéo et motion design",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "item": {"@type": "CreativeWork", "name": "Rebranding — FILL UP MEDIA", "genre": "Motion design"}},
+            {"@type": "ListItem", "position": 2, "item": {"@type": "CreativeWork", "name": "Survivor HC — Healthy Conditionning", "genre": "Tournage et montage vidéo"}},
+            {"@type": "ListItem", "position": 3, "item": {"@type": "CreativeWork", "name": "Link Consulting", "genre": "Motion design"}},
+            {"@type": "ListItem", "position": 4, "item": {"@type": "CreativeWork", "name": "Trailer Café Terroir — GASTRONOM'IT", "genre": "Montage vidéo"}},
+            {"@type": "ListItem", "position": 5, "item": {"@type": "CreativeWork", "name": "AfterWork Speed — HEAD", "genre": "Tournage et montage vidéo"}},
+            {"@type": "ListItem", "position": 6, "item": {"@type": "CreativeWork", "name": "Night Day Scene", "genre": "Motion design"}}
+          ]
+        }
+      ]
     }
     </script>
     <title>Monteur vidéo freelance & Motion Designer Social Media | Guillaume Faucompré</title
