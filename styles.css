@@ -879,3 +879,50 @@
   .archives-section .project:hover,
   .archives-section .project:focus-visible{transform:translate3d(0,-12px,48px) rotateY(0deg) rotateX(0deg);}
 }
+
+
+/* ARCHIVES — prevent awkward intersections; controlled diagonal overlap. */
+.archives-section .grid{
+  perspective:1350px;
+  perspective-origin:50% 45%;
+  align-items:center;
+  gap:0;
+  padding:44px 0 76px;
+}
+.archives-section .project,
+.archives-section .project:nth-child(n){
+  width:min(48vw,540px);
+  margin:0 0 -92px;
+  flex:0 0 auto;
+  transform-origin:center center;
+  backface-visibility:hidden;
+}
+.archives-section .project:nth-child(1){z-index:7;transform:translate3d(-54px,0,42px) rotateY(-3deg) rotateZ(-1.1deg);}
+.archives-section .project:nth-child(2){z-index:6;transform:translate3d(-36px,0,28px) rotateY(2deg) rotateZ(.7deg);}
+.archives-section .project:nth-child(3){z-index:5;transform:translate3d(-18px,0,14px) rotateY(-2deg) rotateZ(-.5deg);}
+.archives-section .project:nth-child(4){z-index:4;transform:translate3d(0,0,0) rotateY(2deg) rotateZ(.4deg);}
+.archives-section .project:nth-child(5){z-index:3;transform:translate3d(18px,0,-14px) rotateY(-2deg) rotateZ(-.6deg);}
+.archives-section .project:nth-child(6){z-index:2;transform:translate3d(36px,0,-28px) rotateY(2deg) rotateZ(.7deg);}
+.archives-section .project:nth-child(7){z-index:1;transform:translate3d(54px,0,-42px) rotateY(-2deg) rotateZ(-.8deg);}
+.archives-section .project:hover,
+.archives-section .project:focus-visible{
+  z-index:50;
+  transform:translate3d(0,-22px,100px) rotateY(0deg) rotateZ(0deg);
+}
+@media(max-width:700px){
+  .archives-section .grid{perspective:900px;padding:24px 0 48px;}
+  .archives-section .project,
+  .archives-section .project:nth-child(n){
+    width:min(76vw,410px);
+    margin-bottom:-58px;
+  }
+  .archives-section .project:nth-child(1){transform:translate3d(-27px,0,24px) rotateY(-2deg) rotateZ(-.8deg);}
+  .archives-section .project:nth-child(2){transform:translate3d(-18px,0,16px) rotateY(2deg) rotateZ(.5deg);}
+  .archives-section .project:nth-child(3){transform:translate3d(-9px,0,8px) rotateY(-2deg) rotateZ(-.4deg);}
+  .archives-section .project:nth-child(4){transform:translate3d(0,0,0) rotateY(2deg) rotateZ(.4deg);}
+  .archives-section .project:nth-child(5){transform:translate3d(9px,0,-8px) rotateY(-2deg) rotateZ(-.5deg);}
+  .archives-section .project:nth-child(6){transform:translate3d(18px,0,-16px) rotateY(2deg) rotateZ(.5deg);}
+  .archives-section .project:nth-child(7){transform:translate3d(27px,0,-24px) rotateY(-2deg) rotateZ(-.6deg);}
+  .archives-section .project:hover,
+  .archives-section .project:focus-visible{transform:translate3d(0,-12px,42px) rotateY(0) rotateZ(0);}
+}
