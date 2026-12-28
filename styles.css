@@ -994,14 +994,14 @@ img,video,svg{
 }
 
 
-/* ARCHIVES touch layout: separate hit areas so every video can be tapped. */
+/* ARCHIVES touch layout: two independent, tappable columns on mobile. */
 @media (max-width:700px), (hover:none) and (pointer:coarse){
   .archives-section .grid{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:28px;
-    padding:38px 8px 58px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:14px 12px;
+    padding:38px 0 58px;
     perspective:none;
     transform:none;
   }
@@ -1012,7 +1012,8 @@ img,video,svg{
   .archives-section .project:focus-visible{
     position:relative;
     z-index:auto !important;
-    width:min(88vw,380px);
+    width:100%;
+    min-width:0;
     margin:0 !important;
     transform:none !important;
     transition:none;
@@ -1021,6 +1022,7 @@ img,video,svg{
   }
   .archives-section .thumbnail-wrapper,
   .archives-section .thumbnail{
+    width:100%;
     pointer-events:auto;
   }
   .archives-section .project-info{
