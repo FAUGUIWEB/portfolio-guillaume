@@ -993,3 +993,128 @@
   .archives-section .project:hover,
   .archives-section .project:focus-visible{transform:translate3d(0,-12px,48px) rotateY(-3deg) rotateX(13deg) rotateZ(-.35deg);}
 }
+
+
+/* ARCHIVES — vinyl sleeves in a top-down record bin. */
+.archives-section .grid{
+  display:flex;
+  flex-direction:row;
+  align-items:stretch;
+  justify-content:center;
+  gap:0;
+  width:100%;
+  max-width:100%;
+  padding:54px 24px 76px;
+  overflow-x:auto;
+  overflow-y:visible;
+  perspective:none;
+  perspective-origin:center;
+  transform:none;
+  transform-style:flat;
+  scroll-snap-type:x proximity;
+  scrollbar-width:none;
+}
+.archives-section .grid::-webkit-scrollbar{display:none;}
+.archives-section .project,
+.archives-section .project:nth-child(n){
+  position:relative;
+  flex:0 0 clamp(170px,18vw,235px);
+  width:clamp(170px,18vw,235px);
+  margin:0 -82px 0 0;
+  transform:none;
+  transform-style:flat;
+  transform-origin:center bottom;
+  backface-visibility:visible;
+  will-change:transform;
+  transition:transform .42s cubic-bezier(.2,.7,.2,1),filter .42s ease;
+  scroll-snap-align:center;
+}
+.archives-section .project:last-child{margin-right:0;}
+.archives-section .project:nth-child(n){z-index:1;}
+.archives-section .thumbnail-wrapper{
+  aspect-ratio:3/4;
+  overflow:hidden;
+  border-radius:5px;
+  box-shadow:0 9px 22px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.12);
+  transition:box-shadow .42s ease,border-color .42s ease;
+}
+.archives-section .thumbnail{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(1) brightness(.78) contrast(1.06);
+  transform:none;
+  transition:filter .42s ease;
+}
+.archives-section .project:hover,
+.archives-section .project:focus-visible{
+  z-index:1;
+  transform:translateY(-28px);
+}
+.archives-section .project:has(+ .project:hover),
+.archives-section .project:has(+ .project:focus-visible){
+  transform:translateX(-13px);
+}
+.archives-section .project:hover + .project,
+.archives-section .project:focus-visible + .project{
+  transform:translateX(13px);
+}
+.archives-section .project:has(+ .project + .project:hover),
+.archives-section .project:has(+ .project + .project:focus-visible){
+  transform:translateX(-6px);
+}
+.archives-section .project:hover + .project + .project,
+.archives-section .project:focus-visible + .project + .project{
+  transform:translateX(6px);
+}
+.archives-section .project:hover .thumbnail,
+.archives-section .project:focus-visible .thumbnail{
+  filter:grayscale(0) brightness(1.08) saturate(1.08) contrast(1.02);
+}
+.archives-section .project:hover .thumbnail-wrapper,
+.archives-section .project:focus-visible .thumbnail-wrapper{
+  box-shadow:0 18px 34px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.18);
+}
+@media(max-width:900px){
+  .archives-section .grid{justify-content:flex-start;padding:42px 7vw 60px;}
+  .archives-section .project,
+  .archives-section .project:nth-child(n){
+    flex-basis:clamp(155px,27vw,205px);
+    width:clamp(155px,27vw,205px);
+    margin-right:-68px;
+  }
+}
+@media(max-width:700px){
+  .archives-section .grid{
+    justify-content:flex-start;
+    padding:30px 7vw 46px;
+    overflow-x:auto;
+    scroll-padding-inline:7vw;
+  }
+  .archives-section .project,
+  .archives-section .project:nth-child(n){
+    flex-basis:clamp(145px,43vw,185px);
+    width:clamp(145px,43vw,185px);
+    margin-right:-54px;
+    transform:none;
+  }
+  .archives-section .project:last-child{margin-right:0;}
+  .archives-section .project:hover,
+  .archives-section .project:focus-visible{transform:translateY(-16px);}
+  .archives-section .project:has(+ .project:hover),
+  .archives-section .project:has(+ .project:focus-visible){transform:translateX(-7px);}
+  .archives-section .project:hover + .project,
+  .archives-section .project:focus-visible + .project{transform:translateX(7px);}
+  .archives-section .project:has(+ .project + .project:hover),
+  .archives-section .project:has(+ .project + .project:focus-visible),
+  .archives-section .project:hover + .project + .project,
+  .archives-section .project:focus-visible + .project + .project{transform:none;}
+}
+@media(hover:none){
+  .archives-section .project .thumbnail{filter:grayscale(1) brightness(.84) contrast(1.04);}
+}
+@media(prefers-reduced-motion:reduce){
+  .archives-section .project,
+  .archives-section .thumbnail,
+  .archives-section .thumbnail-wrapper{transition:none!important;}
+}
