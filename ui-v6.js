@@ -658,7 +658,7 @@ const modal =
       }
     }
 
-    // ARCHIVES: detect the exposed strip of each overlapping card.
+    // ARCHIVES: resolve hover and clicks from the visible strip of each overlapping card.
     const archivesGrid = document.querySelector(".archives-section .grid");
     if (archivesGrid) {
       const archiveCards = Array.from(archivesGrid.querySelectorAll(".project"));
@@ -668,27 +668,33 @@ const modal =
         activeArchiveCard = card;
         archiveCards.forEach(item => item.classList.toggle("is-hovered", item === card));
       };
-      const updateArchiveHover = event => {
-        if (event.pointerType && event.pointerType !== "mouse") return;
-        const x = event.clientX;
-        const y = event.clientY;
+      const getArchiveCardAt = (x, y) => {
         const ordered = archiveCards
           .map(card => ({card, rect: card.getBoundingClientRect()}))
           .filter(item => x >= item.rect.left && x <= item.rect.right)
           .sort((a, b) => a.rect.top - b.rect.top);
-        let hit = null;
         for (let i = 0; i < ordered.length; i++) {
           const current = ordered[i];
           const nextTop = i + 1 < ordered.length ? ordered[i + 1].rect.top : current.rect.bottom;
-          if (y >= current.rect.top && y < Math.min(current.rect.bottom, nextTop)) {
-            hit = current.card;
-            break;
-          }
+          if (y >= current.rect.top && y < Math.min(current.rect.bottom, nextTop)) return current.card;
         }
-        setArchiveHover(hit);
+        return null;
       };
-      archivesGrid.addEventListener("pointermove", updateArchiveHover);
+      archivesGrid.addEventListener("pointermove", event => {
+        if (event.pointerType && event.pointerType !== "mouse") return;
+        setArchiveHover(getArchiveCardAt(event.clientX, event.clientY));
+      });
       archivesGrid.addEventListener("pointerleave", () => setArchiveHover(null));
+      archivesGrid.addEventListener("click", event => {
+        const card = getArchiveCardAt(event.clientX, event.clientY);
+        if (!card) return;
+        const handler = card.getAttribute("onclick") || "";
+        const videoId = handler.match(/openVideo\(['"]([^'"]+)['"]\)/)?.[1];
+        if (!videoId) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (typeof window.openVideo === "function") window.openVideo(videoId);
+      }, true);
       archivesGrid.addEventListener("focusin", event => {
         const card = event.target.closest(".project");
         if (card) setArchiveHover(card);
