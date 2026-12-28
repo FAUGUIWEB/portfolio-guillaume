@@ -1029,3 +1029,54 @@ img,video,svg{
     pointer-events:none;
   }
 }
+
+
+/* ARCHIVES mobile: keep project details visible beneath each thumbnail. */
+@media (max-width:700px), (hover:none) and (pointer:coarse){
+  .archives-section .project-info,
+  .archives-section .project:hover .project-info,
+  .archives-section .project.is-hovered .project-info,
+  .archives-section .project:focus-visible .project-info{
+    position:relative;
+    display:flex !important;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:4px 7px;
+    left:auto;
+    right:auto;
+    bottom:auto;
+    width:100%;
+    max-width:none;
+    margin:8px 0 0;
+    padding:8px 10px 8px 21px;
+    border-radius:12px;
+    opacity:1;
+    visibility:visible;
+    text-align:left;
+    transform:none !important;
+    pointer-events:none;
+  }
+  .archives-section .project-info::before{
+    left:9px;
+    width:5px;
+    height:5px;
+  }
+  .archives-section .project-info::after{display:none;}
+  .archives-section .project-title{
+    font-size:clamp(10px,2.8vw,13px);
+    line-height:1.15;
+    white-space:normal;
+  }
+  .archives-section .project-client{
+    margin:0;
+    font-size:8px;
+    line-height:1.2;
+  }
+  .archives-section .project-tag{
+    margin:0;
+    padding:2px 5px;
+    font-size:7px;
+    line-height:1.2;
+  }
+}
