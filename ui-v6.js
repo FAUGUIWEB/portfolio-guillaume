@@ -490,13 +490,22 @@ const modal =
         requestAnimationFrame(animate);
 
         const moveByCard = direction => {
-          const card = newDropGrid.querySelector(".new-drop-card");
-          const amount = card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(newDropGrid).columnGap) || 0) : 260;
-          // Let the browser animate the actual scroll; active-card styling then
-          // eases naturally as the next post reaches the center.
-          resumeAt = performance.now() + 1050;
+          // Find the card nearest the viewport center, then center its immediate
+          // neighbour. This avoids relying on transformed visual card widths.
+          updateActiveCard();
+          const active = newDropGrid.querySelector(".new-drop-card.is-active");
+          const target = active && (direction > 0 ? active.nextElementSibling : active.previousElementSibling);
+          if (!target || !target.classList.contains("new-drop-card")) return;
+
+          const viewport = newDropGrid.getBoundingClientRect();
+          const targetRect = target.getBoundingClientRect();
+          const viewportCenter = viewport.left + newDropGrid.clientWidth / 2;
+          const targetCenter = targetRect.left + targetRect.width / 2;
+          const destination = newDropGrid.scrollLeft + targetCenter - viewportCenter;
+
+          resumeAt = performance.now() + 950;
           newDropGrid.scrollTo({
-            left: newDropGrid.scrollLeft + direction * amount,
+            left: destination,
             behavior: "smooth"
           });
         };
