@@ -317,19 +317,28 @@
 }
 
 
-/* THE FEED — tighter overlapping stack on the curved sides */
+/* THE FEED — pronounced overlapping stack of cards */
 .new-drop-grid{
-  gap:clamp(-118px,-7vw,-48px);
+  gap:0 !important;
 }
-.new-drop-card{
+.new-drop-grid .new-drop-card{
   position:relative;
   flex-shrink:0;
+  margin-left:clamp(-142px,-10vw,-78px);
 }
-.new-drop-card.is-active{
-  transform:translateZ(105px) rotateY(0deg) scale(1.10);
-  z-index:60;
+.new-drop-grid .new-drop-card:first-child{
+  margin-left:0;
+}
+.new-drop-grid .new-drop-card.is-active{
+  transform:translateZ(125px) rotateY(0deg) scale(1.12);
+  z-index:60 !important;
 }
 @media(max-width:800px){
-  .new-drop-grid{gap:-38px;}
-  .new-drop-card.is-active{transform:translateZ(72px) rotateY(0deg) scale(1.08);}
+  .new-drop-grid .new-drop-card{
+    margin-left:-58px;
+  }
+  .new-drop-grid .new-drop-card:first-child{margin-left:0;}
+  .new-drop-grid .new-drop-card.is-active{
+    transform:translateZ(82px) rotateY(0deg) scale(1.09);
+  }
 }
