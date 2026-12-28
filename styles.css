@@ -436,7 +436,7 @@
 .archives-section .project.is-hovered,
 .archives-section .project:focus-visible{
   z-index:100;
-  transform:translate3d(0,-48px,var(--sleeve-depth));
+  transform:translate3d(0,-76px,var(--sleeve-depth));
 }
 .archives-section .project:hover .thumbnail,
 .archives-section .project.is-hovered .thumbnail,
@@ -494,7 +494,7 @@
   .archives-section .project:nth-child(7){--sleeve-depth:-330px}
   .archives-section .project:hover,
   .archives-section .project.is-hovered,
-  .archives-section .project:focus-visible{transform:translate3d(0,-42px,var(--sleeve-depth))}
+  .archives-section .project:focus-visible{transform:translate3d(0,-62px,var(--sleeve-depth))}
 }
 @media(max-width:700px){
   .archives-section{padding-left:4vw;padding-right:4vw;padding-bottom:58px;perspective:1000px}
@@ -508,7 +508,7 @@
   .archives-section .project:nth-child(7){--sleeve-depth:-252px}
   .archives-section .project:hover,
   .archives-section .project.is-hovered,
-  .archives-section .project:focus-visible{transform:translate3d(0,-32px,var(--sleeve-depth))}
+  .archives-section .project:focus-visible{transform:translate3d(0,-50px,var(--sleeve-depth))}
   .archives-section .project-info{left:-3%;right:-3%;bottom:calc(100% + 12px);font-size:90%}
 }
 @media(hover:none){
