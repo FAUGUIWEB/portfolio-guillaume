@@ -462,7 +462,7 @@ const modal =
             const distance = Math.abs(signed);
             const rank = Math.abs(index - closestIndex);
             const curve = Math.min(distance, 1.65);
-            const angle = Math.max(-72, Math.min(72, -signed * 58));
+            const angle = Math.max(-26, Math.min(26, -signed * 22));
             const scale = 1;
             const opacity = 1;
             const depth = Math.max(-190, 64 - curve * 150);
@@ -479,10 +479,10 @@ const modal =
             card.style.setProperty("--feed-shift", `${shift.toFixed(1)}px`);
             card.style.zIndex = String(Math.max(1, 90 - rank * 10));
             card.style.setProperty("--feed-rotate", `${responsiveAngle.toFixed(2)}deg`);
-            card.style.setProperty("--feed-scale", 1 .toFixed(3));
+            card.style.setProperty("--feed-scale", "1");
             card.style.setProperty("--feed-opacity", "1");
             card.style.setProperty("--feed-depth", `${responsiveDepth.toFixed(1)}px`);
-            card.style.setProperty("--feed-brightness", Math.max(.28, 1 - curve * .38).toFixed(3));
+            card.style.setProperty("--feed-brightness", "1");
           });
 
           cards.forEach(card => card.classList.remove("is-active"));
