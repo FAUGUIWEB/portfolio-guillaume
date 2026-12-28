@@ -448,6 +448,9 @@ const modal =
             const scale = Math.max(.68, .98 - curve * .22);
             const opacity = Math.max(.10, 1 - curve * .56);
             const depth = Math.max(-290, 105 - curve * 235);
+            // Keep the card nearest the center isolated; build the overlap progressively farther out.
+            const sideOverlap = Math.min(104, Math.max(0, (distance - .38) * 112));
+            card.style.marginLeft = distance < .38 ? "12px" : `-${sideOverlap.toFixed(1)}px`;
             card.style.zIndex = String(Math.max(1, 38 - Math.round(distance * 13)));
             card.style.setProperty("--feed-rotate", `${angle.toFixed(2)}deg`);
             card.style.setProperty("--feed-scale", scale.toFixed(3));
