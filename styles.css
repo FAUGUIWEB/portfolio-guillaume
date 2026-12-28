@@ -317,28 +317,4 @@
 }
 
 
-/* THE FEED — pronounced overlapping stack of cards */
-.new-drop-grid{
-  gap:0 !important;
-}
-.new-drop-grid .new-drop-card{
-  position:relative;
-  flex-shrink:0;
-  margin-left:clamp(-142px,-10vw,-78px);
-}
-.new-drop-grid .new-drop-card:first-child{
-  margin-left:0;
-}
-.new-drop-grid .new-drop-card.is-active{
-  transform:translateZ(125px) rotateY(0deg) scale(1.12);
-  z-index:60 !important;
-}
-@media(max-width:800px){
-  .new-drop-grid .new-drop-card{
-    margin-left:-58px;
-  }
-  .new-drop-grid .new-drop-card:first-child{margin-left:0;}
-  .new-drop-grid .new-drop-card.is-active{
-    transform:translateZ(82px) rotateY(0deg) scale(1.09);
-  }
-}
+/* THE FEED — keep the featured center card clear; side stacking is set per-card in JS. */
