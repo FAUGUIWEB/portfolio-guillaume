@@ -752,3 +752,57 @@ const modal =
     }
 
     updateNewDropArrows();
+
+
+/* Desktop wheel smoothing: ease mouse-wheel steps without hijacking trackpads or THE FEED. */
+(() => {
+  const desktopWheel = window.matchMedia("(min-width: 801px) and (hover: hover) and (pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!desktopWheel.matches || reducedMotion.matches) return;
+
+  let targetY = window.scrollY;
+  let currentY = window.scrollY;
+  let frame = 0;
+  let previousTime = 0;
+
+  const animateWheelScroll = now => {
+    if (!previousTime) previousTime = now;
+    const dt = Math.min((now - previousTime) / 1000, 0.05);
+    previousTime = now;
+    currentY += (targetY - currentY) * (1 - Math.exp(-11 * dt));
+
+    if (Math.abs(targetY - currentY) < 0.6) {
+      currentY = targetY;
+      window.scrollTo(0, currentY);
+      frame = 0;
+      previousTime = 0;
+      return;
+    }
+    window.scrollTo(0, currentY);
+    frame = requestAnimationFrame(animateWheelScroll);
+  };
+
+  window.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    if (document.body.style.overflow === "hidden") return;
+    if (event.deltaX && Math.abs(event.deltaX) > Math.abs(event.deltaY) * 0.7) return;
+    if (event.target instanceof Element && event.target.closest(
+      ".new-drop-grid, .modal, input, textarea, select, [data-native-scroll]"
+    )) return;
+
+    // Line-based wheels and classic high-step mouse wheels only; trackpads stay native.
+    const isMouseWheel = event.deltaMode === 1 ||
+      (event.deltaMode === 0 && Math.abs(event.deltaY) >= 80 && Math.abs(event.deltaX) < 8);
+    if (!isMouseWheel || event.deltaY === 0) return;
+
+    event.preventDefault();
+    const delta = event.deltaMode === 1 ? event.deltaY * 42 : event.deltaY;
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (!frame) {
+      currentY = window.scrollY;
+      targetY = currentY;
+    }
+    targetY = Math.max(0, Math.min(maxY, targetY + delta));
+    if (!frame) frame = requestAnimationFrame(animateWheelScroll);
+  }, { passive: false });
+})();
