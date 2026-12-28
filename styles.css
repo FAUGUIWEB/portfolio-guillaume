@@ -1640,3 +1640,40 @@
   .archives-section .project.is-hovered .project-info,
   .archives-section .project:focus-visible .project-info{transform:rotateX(-40deg) translateY(0)}
 }
+
+
+/* ARCHIVES — preserve the full 16:9 frame; lift only the selected video. */
+.archives-section .thumbnail-wrapper{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9 !important;
+  overflow:hidden;
+}
+.archives-section .thumbnail{
+  display:block;
+  width:100%;
+  height:auto !important;
+  aspect-ratio:16 / 9;
+  object-fit:contain !important;
+}
+.archives-section .project.is-neighbor-before,
+.archives-section .project.is-neighbor-after{
+  transform:rotateX(48deg) !important;
+}
+.archives-section .project.is-hovered,
+.archives-section .project:focus-visible{
+  transform:translate3d(0,-62px,0) rotateX(48deg);
+}
+@media(max-width:900px){
+  .archives-section .project.is-neighbor-before,
+  .archives-section .project.is-neighbor-after{
+    transform:rotateX(44deg) !important;
+  }
+}
+@media(max-width:700px){
+  .archives-section .project.is-neighbor-before,
+  .archives-section .project.is-neighbor-after{
+    transform:rotateX(40deg) !important;
+  }
+}
