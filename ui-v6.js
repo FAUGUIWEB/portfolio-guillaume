@@ -386,6 +386,9 @@ const modal =
     const newDropGrid = document.getElementById("newDropGrid");
 
     if (newDropGrid) {
+      // Disable mandatory snap so tiny animation-frame steps can move continuously.
+      newDropGrid.style.scrollSnapType = "none";
+      newDropGrid.style.scrollBehavior = "auto";
       const originalCards = Array.from(newDropGrid.children);
       const originalCount = originalCards.length;
 
@@ -414,7 +417,8 @@ const modal =
           updateActiveCard();
         });
 
-        let speed = 4.2;
+        // Slow, visible ambient glide (pixels per second).
+        let speed = 9;
         let wheelBoost = 0;
         let lastFrame = 0;
         let lastActiveUpdate = 0;
