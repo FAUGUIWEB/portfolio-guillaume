@@ -171,3 +171,39 @@
 @media(prefers-reduced-motion:reduce){
  .new-drop-card{transition:none!important;}
 }
+
+
+/* THE FEED — compact centered navigation */
+.new-drop-arrow{
+  width:42px;
+  height:42px;
+  bottom:0;
+  left:calc(50% - 46px);
+  border:1px solid rgba(220,35,45,.72);
+  background:#fff;
+  color:#111;
+  box-shadow:0 5px 18px rgba(0,0,0,.24);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.new-drop-arrow.right{left:calc(50% + 4px);}
+.new-drop-arrow svg{width:16px;height:16px;stroke-width:1.8;}
+.new-drop-arrow:hover{
+  background:#fff;
+  border-color:#d92332;
+  transform:scale(1.16);
+  box-shadow:0 7px 22px rgba(0,0,0,.28);
+}
+.new-drop-arrow:focus-visible{
+  outline:2px solid rgba(217,35,50,.28);
+  outline-offset:3px;
+}
+@media(max-width:800px){
+ .new-drop-arrow{width:38px;height:38px;left:calc(50% - 42px);}
+ .new-drop-arrow.right{left:calc(50% + 4px);}
+ .new-drop-arrow svg{width:15px;height:15px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .new-drop-arrow{transition:none!important;}
+}
