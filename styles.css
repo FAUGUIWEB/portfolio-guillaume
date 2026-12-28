@@ -1564,3 +1564,79 @@
   .archives-section .project.is-hovered{transform:translate3d(0,-34px,0) rotateX(-40deg)}
   .archives-section .project-info{bottom:calc(100% + 16px)}
 }
+
+
+/* ARCHIVES — 16:9 video frames and corrected overhead perspective. */
+.archives-section .grid{
+  perspective:920px;
+  perspective-origin:50% 12%;
+}
+.archives-section .project,
+.archives-section .project:nth-child(n){
+  width:min(72vw,520px);
+  margin:0 0 -145px;
+  transform:rotateX(48deg);
+  transform-origin:center bottom;
+}
+.archives-section .thumbnail-wrapper{
+  aspect-ratio:16 / 9;
+}
+.archives-section .thumbnail{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.archives-section .project.is-hovered,
+.archives-section .project:focus-visible{
+  transform:translate3d(0,-62px,0) rotateX(48deg);
+}
+.archives-section .project.is-neighbor-before{
+  transform:translate3d(-25px,-12px,0) rotateX(48deg);
+}
+.archives-section .project.is-neighbor-after{
+  transform:translate3d(25px,12px,0) rotateX(48deg);
+}
+.archives-section .project-info{
+  transform:rotateX(-48deg) translateY(12px);
+}
+.archives-section .project.is-hovered .project-info,
+.archives-section .project:focus-visible .project-info{
+  transform:rotateX(-48deg) translateY(0);
+}
+@media(max-width:900px){
+  .archives-section .grid{perspective:820px;perspective-origin:50% 12%}
+  .archives-section .project,
+  .archives-section .project:nth-child(n){
+    width:min(76vw,420px);
+    margin-bottom:-118px;
+    transform:rotateX(44deg);
+  }
+  .archives-section .project.is-hovered,
+  .archives-section .project:focus-visible{
+    transform:translate3d(0,-48px,0) rotateX(44deg);
+  }
+  .archives-section .project.is-neighbor-before{transform:translate3d(-16px,-8px,0) rotateX(44deg)}
+  .archives-section .project.is-neighbor-after{transform:translate3d(16px,8px,0) rotateX(44deg)}
+  .archives-section .project-info{transform:rotateX(-44deg) translateY(10px)}
+  .archives-section .project.is-hovered .project-info,
+  .archives-section .project:focus-visible .project-info{transform:rotateX(-44deg) translateY(0)}
+}
+@media(max-width:700px){
+  .archives-section .grid{padding:120px 12px 65px;perspective-origin:50% 12%}
+  .archives-section .project,
+  .archives-section .project:nth-child(n){
+    width:min(88vw,360px);
+    margin-bottom:-102px;
+    transform:rotateX(40deg);
+  }
+  .archives-section .project.is-hovered,
+  .archives-section .project:focus-visible{
+    transform:translate3d(0,-34px,0) rotateX(40deg);
+  }
+  .archives-section .project-info{
+    bottom:calc(100% + 16px);
+    transform:rotateX(-40deg) translateY(10px);
+  }
+  .archives-section .project.is-hovered .project-info,
+  .archives-section .project:focus-visible .project-info{transform:rotateX(-40deg) translateY(0)}
+}
