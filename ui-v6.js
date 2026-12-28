@@ -382,182 +382,155 @@ const modal =
       );
     }
 
-    const newDropGrid =
-      document.getElementById(
-        "newDropGrid"
-      );
+    // THE FEED: seamless slow drift, wheel acceleration and pointer/touch dragging.
+    const newDropGrid = document.getElementById("newDropGrid");
 
-    const newDropPrev =
-      document.getElementById(
-        "newDropPrev"
-      );
+    if (newDropGrid) {
+      const originalCards = Array.from(newDropGrid.children);
+      const originalCount = originalCards.length;
 
-    const newDropNext =
-      document.getElementById(
-        "newDropNext"
-      );
+      if (originalCount > 1) {
+        const before = document.createDocumentFragment();
+        const after = document.createDocumentFragment();
+        originalCards.forEach(card => before.appendChild(card.cloneNode(true)));
+        originalCards.forEach(card => after.appendChild(card.cloneNode(true)));
+        newDropGrid.prepend(before);
+        newDropGrid.append(after);
 
-    function updateNewDropArrows() {
+        let loopWidth = 0;
+        const measureLoop = () => {
+          loopWidth = originalCards.reduce((sum, card) => {
+            const style = getComputedStyle(newDropGrid);
+            return sum + card.getBoundingClientRect().width + (parseFloat(style.columnGap) || 0);
+          }, 0);
+          if (loopWidth > 0 && newDropGrid.scrollLeft < loopWidth * .5) {
+            newDropGrid.scrollLeft = loopWidth;
+          }
+        };
 
-      if (!newDropGrid) {
-        return;
-      }
-
-      const maxScroll =
-        newDropGrid.scrollWidth -
-        newDropGrid.clientWidth;
-
-      const currentScroll =
-        newDropGrid.scrollLeft;
-
-      newDropPrev
-        .classList
-        .toggle(
-          "disabled",
-          currentScroll <= 5
-        );
-
-      newDropNext
-        .classList
-        .toggle(
-          "disabled",
-          currentScroll >= maxScroll - 5
-        );
-    }
-
-    function getNewDropStep() {
-
-      const card =
-        newDropGrid.querySelector(
-          ".new-drop-card"
-        );
-
-      if (!card) {
-        return 0;
-      }
-
-      const style =
-        window.getComputedStyle(
-          newDropGrid
-        );
-
-      const gap =
-        parseFloat(
-          style.columnGap
-        ) || 18;
-
-      return (
-        card.offsetWidth +
-        gap
-      );
-    }
-
-    newDropPrev.addEventListener(
-      "click",
-      function() {
-
-        newDropGrid.scrollBy({
-          left:
-            -getNewDropStep() * 4,
-          behavior:
-            "smooth"
+        requestAnimationFrame(() => {
+          measureLoop();
+          newDropGrid.scrollLeft = loopWidth;
+          updateActiveCard();
         });
-      }
-    );
 
-    newDropNext.addEventListener(
-      "click",
-      function() {
+        let speed = 13;
+        let wheelBoost = 0;
+        let lastFrame = 0;
+        let lastActiveUpdate = 0;
+        let pointerDown = false;
+        let pointerId = null;
+        let startX = 0;
+        let startScroll = 0;
+        let dragged = false;
+        let resumeAt = 0;
 
-        newDropGrid.scrollBy({
-          left:
-            getNewDropStep() * 4,
-          behavior:
-            "smooth"
-        });
-      }
-    );
-
-    newDropGrid.addEventListener(
-      "scroll",
-      updateNewDropArrows,
-      {
-        passive: true
-      }
-    );
-
-    window.addEventListener(
-      "resize",
-      updateNewDropArrows
-    );
-
-    let isDragging = false;
-    let dragStartX = 0;
-    let dragScrollLeft = 0;
-
-    newDropGrid.addEventListener(
-      "mousedown",
-      function(event) {
-
-        isDragging = true;
-
-        newDropGrid.classList.add(
-          "dragging"
-        );
-
-        dragStartX =
-          event.pageX -
-          newDropGrid.offsetLeft;
-
-        dragScrollLeft =
-          newDropGrid.scrollLeft;
-      }
-    );
-
-    newDropGrid.addEventListener(
-      "mouseleave",
-      stopDragging
-    );
-
-    newDropGrid.addEventListener(
-      "mouseup",
-      stopDragging
-    );
-
-    function stopDragging() {
-
-      isDragging = false;
-
-      newDropGrid.classList.remove(
-        "dragging"
-      );
-    }
-
-    newDropGrid.addEventListener(
-      "mousemove",
-      function(event) {
-
-        if (!isDragging) {
-          return;
+        function updateActiveCard() {
+          const center = newDropGrid.getBoundingClientRect().left + newDropGrid.clientWidth / 2;
+          let closest = null;
+          let closestDistance = Infinity;
+          newDropGrid.querySelectorAll(".new-drop-card").forEach(card => {
+            const rect = card.getBoundingClientRect();
+            const distance = Math.abs(rect.left + rect.width / 2 - center);
+            if (distance < closestDistance) {
+              closestDistance = distance;
+              closest = card;
+            }
+          });
+          newDropGrid.querySelectorAll(".new-drop-card.is-active").forEach(card => card.classList.remove("is-active"));
+          if (closest) closest.classList.add("is-active");
         }
 
-        event.preventDefault();
+        function normalizeLoop() {
+          if (!loopWidth) return;
+          if (newDropGrid.scrollLeft >= loopWidth * 2) newDropGrid.scrollLeft -= loopWidth;
+          else if (newDropGrid.scrollLeft <= 1) newDropGrid.scrollLeft += loopWidth;
+        }
 
-        const x =
-          event.pageX -
-          newDropGrid.offsetLeft;
+        function animate(timestamp) {
+          if (!lastFrame) lastFrame = timestamp;
+          const dt = Math.min((timestamp - lastFrame) / 1000, .05);
+          lastFrame = timestamp;
 
-        const walk =
-          (
-            x -
-            dragStartX
-          ) * 1.2;
+          if (!pointerDown && timestamp > resumeAt) {
+            const boost = wheelBoost;
+            newDropGrid.scrollLeft += (speed + boost) * dt;
+            wheelBoost *= Math.pow(.025, dt);
+            normalizeLoop();
+          }
 
-        newDropGrid.scrollLeft =
-          dragScrollLeft -
-          walk;
+          if (timestamp - lastActiveUpdate > 65) {
+            updateActiveCard();
+            lastActiveUpdate = timestamp;
+          }
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+
+        newDropGrid.addEventListener("wheel", event => {
+          const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+          if (!delta) return;
+          event.preventDefault();
+          newDropGrid.scrollLeft += delta * 1.35;
+          wheelBoost = Math.min(850, wheelBoost + Math.abs(delta) * 2.2);
+          normalizeLoop();
+          resumeAt = performance.now() + 180;
+          updateActiveCard();
+        }, { passive: false });
+
+        newDropGrid.addEventListener("pointerdown", event => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          pointerDown = true;
+          pointerId = event.pointerId;
+          startX = event.clientX;
+          startScroll = newDropGrid.scrollLeft;
+          dragged = false;
+          newDropGrid.classList.add("dragging","is-dragging");
+          newDropGrid.setPointerCapture(pointerId);
+        });
+
+        newDropGrid.addEventListener("pointermove", event => {
+          if (!pointerDown || event.pointerId !== pointerId) return;
+          const delta = event.clientX - startX;
+          if (Math.abs(delta) > 4) dragged = true;
+          if (dragged) {
+            newDropGrid.scrollLeft = startScroll - delta;
+            normalizeLoop();
+            updateActiveCard();
+          }
+        });
+
+        function endPointer(event) {
+          if (!pointerDown || (event && event.pointerId !== pointerId)) return;
+          pointerDown = false;
+          newDropGrid.classList.remove("dragging","is-dragging");
+          resumeAt = performance.now() + 250;
+          if (dragged) {
+            newDropGrid.dataset.justDragged = "true";
+            setTimeout(() => delete newDropGrid.dataset.justDragged, 180);
+          }
+          pointerId = null;
+        }
+        newDropGrid.addEventListener("pointerup", endPointer);
+        newDropGrid.addEventListener("pointercancel", endPointer);
+        newDropGrid.addEventListener("lostpointercapture", endPointer);
+        newDropGrid.addEventListener("click", event => {
+          if (newDropGrid.dataset.justDragged === "true") {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }, true);
+
+        window.addEventListener("resize", () => {
+          measureLoop();
+          normalizeLoop();
+          updateActiveCard();
+        });
+        document.addEventListener("visibilitychange", () => {
+          lastFrame = 0;
+        });
       }
-    );
+    }
 
     const aboutSection = document.querySelector(".about");
     const aboutLiquid = document.getElementById("aboutLiquid");
