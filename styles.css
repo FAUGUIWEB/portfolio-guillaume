@@ -1108,3 +1108,22 @@ img,video,svg{
     text-align:left !important;
   }
 }
+
+
+/* THE FEED — reduce the size of the post cards while keeping the carousel layout. */
+.new-drop-grid .new-drop-card{
+  flex-basis:clamp(210px,19vw,320px);
+}
+.new-drop-grid .new-drop-card.is-active{
+  transform:translateX(0) translateZ(70px) rotateY(0deg) scale(1.05);
+}
+@media(max-width:800px){
+  .new-drop-grid{gap:12px;}
+  .new-drop-grid .new-drop-card{
+    flex-basis:min(52vw,180px);
+    max-width:60vw;
+  }
+  .new-drop-grid .new-drop-card.is-active{
+    transform:translateX(0) translateZ(34px) rotateY(0deg) scale(1.03);
+  }
+}
