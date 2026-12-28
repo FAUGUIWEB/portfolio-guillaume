@@ -778,12 +778,12 @@ const modal =
     if (Math.abs(targetY - currentY) < 0.35 && Math.abs(velocityY) < 3) {
       currentY = targetY;
       velocityY = 0;
-      window.scrollTo(0, currentY);
+      window.scrollTo({ top: currentY, left: 0, behavior: "instant" });
       frame = 0;
       previousTime = 0;
       return;
     }
-    window.scrollTo(0, currentY);
+    window.scrollTo({ top: currentY, left: 0, behavior: "instant" });
     frame = requestAnimationFrame(animate);
   };
 
