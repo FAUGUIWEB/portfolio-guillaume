@@ -664,3 +664,39 @@
   .archives-section .project-client{font-size:7px;letter-spacing:.04em}
   .archives-section .project-tag{font-size:6px;padding:2px 5px}
 }
+
+
+/* ARCHIVES: compensate label readability for the depth perspective. */
+.archives-section .project:nth-child(1){--label-scale:1}
+.archives-section .project:nth-child(2){--label-scale:1.06}
+.archives-section .project:nth-child(3){--label-scale:1.12}
+.archives-section .project:nth-child(4){--label-scale:1.18}
+.archives-section .project:nth-child(5){--label-scale:1.24}
+.archives-section .project:nth-child(6){--label-scale:1.30}
+.archives-section .project:nth-child(7){--label-scale:1.36}
+.archives-section .project-info{
+  transform:translateZ(3px) translateY(9px) scale(var(--label-scale,1));
+  transform-origin:center bottom;
+  background:linear-gradient(115deg,rgba(18,18,18,.96),rgba(24,8,8,.97));
+  border-color:rgba(255,80,70,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 8px 26px rgba(0,0,0,.52);
+}
+.archives-section .project:hover .project-info,
+.archives-section .project.is-hovered .project-info,
+.archives-section .project:focus-visible .project-info{
+  transform:translateZ(3px) translateY(0) scale(var(--label-scale,1));
+}
+.archives-section .project-title{font-size:clamp(14px,1.45vw,18px)}
+.archives-section .project-client{font-size:10px;color:#fff}
+.archives-section .project-tag{font-size:8px;color:#fff;background:rgba(0,0,0,.72)}
+@media(max-width:700px){
+  .archives-section .project:nth-child(2){--label-scale:1.04}
+  .archives-section .project:nth-child(3){--label-scale:1.08}
+  .archives-section .project:nth-child(4){--label-scale:1.12}
+  .archives-section .project:nth-child(5){--label-scale:1.16}
+  .archives-section .project:nth-child(6){--label-scale:1.20}
+  .archives-section .project:nth-child(7){--label-scale:1.24}
+  .archives-section .project-title{font-size:13px}
+  .archives-section .project-client{font-size:9px}
+  .archives-section .project-tag{font-size:7px}
+}
