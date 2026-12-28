@@ -431,7 +431,18 @@ const modal =
           let closestDistance = Infinity;
           newDropGrid.querySelectorAll(".new-drop-card").forEach(card => {
             const rect = card.getBoundingClientRect();
-            const distance = Math.abs(rect.left + rect.width / 2 - center);
+            const signed = (rect.left + rect.width / 2 - center) / Math.max(rect.width, 1);
+            const distance = Math.abs(signed);
+            const curve = Math.min(distance, 2.15);
+            const angle = Math.max(-48, Math.min(48, signed * 31));
+            const scale = Math.max(.68, 1.02 - curve * .15);
+            const opacity = Math.max(.30, 1 - curve * .30);
+            card.style.setProperty("--feed-rotate", `${angle}deg`);
+            card.style.setProperty("--feed-lift", `${-Math.min(curve * 13, 25)}px`);
+            card.style.setProperty("--feed-scale", scale.toFixed(3));
+            card.style.setProperty("--feed-opacity", opacity.toFixed(3));
+            card.style.setProperty("--feed-saturation", (1 - curve * .16).toFixed(3));
+            card.style.setProperty("--feed-brightness", (1 - curve * .12).toFixed(3));
             if (distance < closestDistance) {
               closestDistance = distance;
               closest = card;
