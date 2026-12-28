@@ -753,8 +753,8 @@
   text-align:center;
   white-space:nowrap;
   font-size:clamp(150px,32vw,520px);
-  line-height:.78;
-  letter-spacing:-.065em;
+  line-height:.88;
+  letter-spacing:0;
   color:#888;
   opacity:1;
   pointer-events:none;
@@ -767,6 +767,6 @@
 @media(max-width:700px){
   .archives-section .section-title{
     font-size:clamp(112px,31vw,230px);
-    letter-spacing:-.06em;
+    letter-spacing:0;
   }
 }
