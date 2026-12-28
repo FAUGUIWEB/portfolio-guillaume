@@ -318,3 +318,19 @@
 
 
 /* THE FEED — keep the featured center card clear; side stacking is set per-card in JS. */
+
+
+/* THE FEED — overlap cards toward the outer sides, never over the featured center. */
+.new-drop-grid .new-drop-card{
+  margin-left:0 !important;
+  transform:translateX(var(--feed-shift,0px)) translateZ(var(--feed-depth,0px)) rotateY(var(--feed-rotate,0deg)) scale(var(--feed-scale,.78));
+}
+.new-drop-grid .new-drop-card.is-active{
+  transform:translateX(0) translateZ(70px) rotateY(0deg) scale(1.08);
+  z-index:100 !important;
+}
+@media(max-width:800px){
+  .new-drop-grid .new-drop-card.is-active{
+    transform:translateX(0) translateZ(38px) rotateY(0deg) scale(1.06);
+  }
+}
