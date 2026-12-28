@@ -734,24 +734,27 @@
 }
 
 
-/* ARCHIVES — oversized title deeply layered behind the project stack. */
+/* ARCHIVES — title fills the category as a full-area background layer. */
 .archives-section{
   isolation:isolate;
 }
 .archives-section .section-title{
   position:absolute;
   z-index:0;
-  top:18px;
-  left:50%;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   width:100%;
+  height:100%;
   margin:0;
-  padding:0 8px;
-  transform:translateX(-50%);
+  padding:0;
+  transform:none;
   text-align:center;
   white-space:nowrap;
-  font-size:clamp(120px,25vw,360px);
-  line-height:.82;
-  letter-spacing:-.085em;
+  font-size:clamp(150px,32vw,520px);
+  line-height:.78;
+  letter-spacing:-.095em;
   color:rgba(255,255,255,.065);
   opacity:1;
   pointer-events:none;
@@ -763,8 +766,7 @@
 }
 @media(max-width:700px){
   .archives-section .section-title{
-    top:34px;
-    font-size:clamp(88px,25vw,180px);
-    letter-spacing:-.08em;
+    font-size:clamp(112px,31vw,230px);
+    letter-spacing:-.09em;
   }
 }
