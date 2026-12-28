@@ -418,8 +418,8 @@ const modal =
         });
 
         // Slow, visible ambient glide (pixels per second).
-        let speed = 9;
-        let wheelBoost = 0;
+        let speed = 24;
+        let wheelVelocity = 0;
         let lastFrame = 0;
         let lastActiveUpdate = 0;
         let pointerDown = false;
@@ -470,9 +470,10 @@ const modal =
           lastFrame = timestamp;
 
           if (!pointerDown && timestamp > resumeAt) {
-            const boost = wheelBoost;
-            newDropGrid.scrollLeft += (speed + boost) * dt;
-            wheelBoost *= Math.pow(.025, dt);
+            // Integrate a damped velocity for continuous autoplay and fluid wheel momentum.
+            newDropGrid.scrollLeft += (speed + wheelVelocity) * dt;
+            wheelVelocity *= Math.exp(-5.2 * dt);
+            if (Math.abs(wheelVelocity) < 0.15) wheelVelocity = 0;
             normalizeLoop();
           }
 
@@ -499,11 +500,9 @@ const modal =
           const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
           if (!delta) return;
           event.preventDefault();
-          newDropGrid.scrollLeft += delta * 1.35;
-          wheelBoost = Math.min(850, wheelBoost + Math.abs(delta) * 2.2);
-          normalizeLoop();
-          resumeAt = performance.now() + 180;
-          updateActiveCard();
+          // Convert wheel input into momentum instead of applying abrupt jumps.
+          wheelVelocity = Math.max(-1500, Math.min(1500, wheelVelocity + delta * 7.5));
+          resumeAt = performance.now() + 90;
         }, { passive: false });
 
         newDropGrid.addEventListener("pointerdown", event => {
