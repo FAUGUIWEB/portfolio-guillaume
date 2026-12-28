@@ -407,3 +407,22 @@
     transition:none !important;
   }
 }
+
+
+/* THE FEED — preserve full opacity; create depth through perspective, not fading. */
+.new-drop-grid .new-drop-card{
+  opacity:1 !important;
+  filter:brightness(var(--feed-brightness,1)) saturate(1);
+  backface-visibility:hidden;
+  transform-style:preserve-3d;
+}
+.new-drop-grid .new-drop-card.is-active{
+  opacity:1 !important;
+  filter:none;
+}
+@media(max-width:800px){
+  .new-drop-grid .new-drop-card{
+    opacity:1 !important;
+    backface-visibility:hidden;
+  }
+}
