@@ -778,3 +778,19 @@
   position:relative;
   z-index:2;
 }
+
+
+/* Layout refinements: keep the front archive video clear of the next section,
+   lower the hero scroll cue, and dim only the side cards in THE FEED. */
+.archives-section{
+  padding-bottom:270px;
+}
+.scroll-indicator{
+  bottom:8px;
+}
+.new-drop-grid .new-drop-card:not(.is-active){
+  filter:brightness(.64) saturate(.86) !important;
+}
+.new-drop-grid .new-drop-card.is-active{
+  filter:brightness(1) saturate(1) !important;
+}
