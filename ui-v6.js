@@ -400,11 +400,14 @@ const modal =
         newDropGrid.prepend(before);
         newDropGrid.append(after);
 
+        const feedCards = Array.from(newDropGrid.querySelectorAll(".new-drop-card"));
+        const isFeedMobile = window.matchMedia("(max-width: 800px)").matches;
+        let feedGap = 0;
         let loopWidth = 0;
         const measureLoop = () => {
+          feedGap = parseFloat(getComputedStyle(newDropGrid).columnGap) || 0;
           loopWidth = originalCards.reduce((sum, card) => {
-            const style = getComputedStyle(newDropGrid);
-            return sum + card.offsetWidth + (parseFloat(style.columnGap) || 0);
+            return sum + card.offsetWidth + feedGap;
           }, 0);
           if (loopWidth > 0 && newDropGrid.scrollLeft < loopWidth * .5) {
             newDropGrid.scrollLeft = loopWidth;
@@ -442,7 +445,7 @@ const modal =
         function updateActiveCard() {
           const viewportWidth = newDropGrid.clientWidth;
           const center = newDropGrid.scrollLeft + viewportWidth / 2;
-          const cards = Array.from(newDropGrid.querySelectorAll(".new-drop-card"));
+          const cards = feedCards;
           if (!cards.length) return;
 
           // The grid is positioned, so offsetLeft and scrollLeft share the same coordinate system.
@@ -469,9 +472,8 @@ const modal =
 
             // Keep the featured card and its immediate neighbours separated.
             // Only cards from rank 2 outward move inward, stacking over one another.
-            const mobile = window.matchMedia("(max-width: 800px)").matches;
-            const gap = parseFloat(getComputedStyle(newDropGrid).columnGap) || 0;
-            const overlapPerStep = card.offsetWidth * (mobile ? .56 : .62) + gap;
+            const mobile = isFeedMobile;
+            const overlapPerStep = card.offsetWidth * (mobile ? .56 : .62) + feedGap;
             const overlap = rank <= 1 ? 0 : (rank - 1) * overlapPerStep;
             const shift = -Math.sign(signed) * overlap;
             const responsiveAngle = mobile ? angle * .62 : angle;
@@ -514,7 +516,7 @@ const modal =
             normalizeLoop();
           }
 
-          if (timestamp - lastActiveUpdate > 65) {
+          if (timestamp - lastActiveUpdate > (isFeedMobile ? 110 : 65)) {
             updateActiveCard();
             lastActiveUpdate = timestamp;
           }
@@ -523,7 +525,7 @@ const modal =
         requestAnimationFrame(animate);
 
         const moveByCard = direction => {
-          const cards = Array.from(newDropGrid.querySelectorAll(".new-drop-card"));
+          const cards = feedCards;
           if (!cards.length) return;
 
           // Use layout coordinates (offsetLeft/offsetWidth), not transformed
