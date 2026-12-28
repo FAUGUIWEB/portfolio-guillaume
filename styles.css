@@ -771,3 +771,10 @@
     letter-spacing:0;
   }
 }
+
+
+/* ARCHIVES — keep the 03 / red rule above the oversized background title. */
+.archives-section > .section-kicker{
+  position:relative;
+  z-index:2;
+}
