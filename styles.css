@@ -374,7 +374,7 @@
   padding:34px 5vw 110px;
   overflow:visible;
   perspective:1350px;
-  perspective-origin:50% 5%;
+  perspective-origin:50% 95%;
 }
 .archives-section .section-title{margin-bottom:30px}
 .archives-section .grid{
@@ -386,7 +386,7 @@
   padding:155px 12px 180px;
   overflow:visible;
   transform:rotateX(58deg);
-  transform-origin:50% 0%;
+  transform-origin:50% 100%;
   transform-style:preserve-3d;
 }
 .archives-section .project{
