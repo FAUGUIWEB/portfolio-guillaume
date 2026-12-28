@@ -462,10 +462,10 @@ const modal =
             const distance = Math.abs(signed);
             const rank = Math.abs(index - closestIndex);
             const curve = Math.min(distance, 1.65);
-            const angle = Math.max(-68, Math.min(68, -signed * 46));
+            const angle = Math.max(-72, Math.min(72, -signed * 58));
             const scale = Math.max(.68, .98 - curve * .20);
-            const opacity = Math.max(.14, 1 - curve * .50);
-            const depth = Math.max(-250, 90 - curve * 205);
+            const opacity = 1;
+            const depth = Math.max(-190, 64 - curve * 150);
 
             // Keep the featured card and its immediate neighbours separated.
             // Only cards from rank 2 outward move inward, stacking over one another.
@@ -474,13 +474,13 @@ const modal =
             const overlapPerStep = card.offsetWidth * (mobile ? .56 : .62) + gap;
             const overlap = rank <= 1 ? 0 : (rank - 1) * overlapPerStep;
             const shift = -Math.sign(signed) * overlap;
-            const responsiveAngle = mobile ? angle * .72 : angle;
-            const responsiveDepth = mobile ? Math.max(-145, 48 - curve * 125) : depth;
+            const responsiveAngle = mobile ? angle * .62 : angle;
+            const responsiveDepth = mobile ? Math.max(-105, 38 - curve * 92) : depth;
             card.style.setProperty("--feed-shift", `${shift.toFixed(1)}px`);
             card.style.zIndex = String(Math.max(1, 90 - rank * 10));
             card.style.setProperty("--feed-rotate", `${responsiveAngle.toFixed(2)}deg`);
             card.style.setProperty("--feed-scale", (mobile ? Math.max(.76, .96 - curve * .14) : scale).toFixed(3));
-            card.style.setProperty("--feed-opacity", opacity.toFixed(3));
+            card.style.setProperty("--feed-opacity", "1");
             card.style.setProperty("--feed-depth", `${responsiveDepth.toFixed(1)}px`);
             card.style.setProperty("--feed-brightness", Math.max(.28, 1 - curve * .38).toFixed(3));
           });
