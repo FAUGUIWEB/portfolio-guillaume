@@ -207,3 +207,40 @@
 @media(prefers-reduced-motion:reduce){
  .new-drop-arrow{transition:none!important;}
 }
+
+/* THE FEED navigation: minimal white arrows centered beneath the featured card. */
+.new-drop-carousel{padding-bottom:54px;}
+.new-drop-arrow{
+  top:auto;
+  bottom:0;
+  width:30px;
+  height:30px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#fff;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  transform:none;
+  transition:transform .22s ease,opacity .22s ease;
+}
+.new-drop-arrow.left{left:calc(50% - 38px);}
+.new-drop-arrow.right{left:calc(50% + 8px);right:auto;}
+.new-drop-arrow svg{width:20px;height:20px;stroke:#fff;stroke-width:1.65;}
+.new-drop-arrow:hover{
+  border:0;
+  background:transparent;
+  color:#fff;
+  box-shadow:none;
+  transform:scale(1.18);
+}
+.new-drop-arrow.disabled{opacity:.2;}
+@media (max-width:800px){
+  .new-drop-carousel{padding-bottom:48px;}
+  .new-drop-arrow{width:28px;height:28px;}
+  .new-drop-arrow.left{left:calc(50% - 34px);}
+  .new-drop-arrow.right{left:calc(50% + 6px);}
+  .new-drop-arrow svg{width:18px;height:18px;}
+}
