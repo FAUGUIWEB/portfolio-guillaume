@@ -438,3 +438,12 @@
   scale:1;
   transform-style:preserve-3d;
 }
+
+
+/* THE FEED — mobile-only rendering optimization; preserve the existing layout and 3D look. */
+@media(max-width:800px){
+  .new-drop-grid .new-drop-card{
+    transition-duration:.18s;
+    will-change:transform;
+  }
+}
