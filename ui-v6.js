@@ -658,23 +658,37 @@ const modal =
       }
     }
 
-    // ARCHIVES: one active card at a time; neighboring cards never move.
+    // ARCHIVES: detect the exposed strip of each overlapping card.
     const archivesGrid = document.querySelector(".archives-section .grid");
     if (archivesGrid) {
       const archiveCards = Array.from(archivesGrid.querySelectorAll(".project"));
+      let activeArchiveCard = null;
       const setArchiveHover = card => {
+        if (card === activeArchiveCard) return;
+        activeArchiveCard = card;
         archiveCards.forEach(item => item.classList.toggle("is-hovered", item === card));
       };
-      archivesGrid.addEventListener("pointerover", event => {
-        if (event.pointerType !== "mouse") return;
-        const card = event.target.closest(".project");
-        if (card && archivesGrid.contains(card)) setArchiveHover(card);
-      });
-      archivesGrid.addEventListener("pointerout", event => {
-        if (event.pointerType !== "mouse") return;
-        const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest(".project") : null;
-        if (!next || !archivesGrid.contains(next)) setArchiveHover(null);
-      });
+      const updateArchiveHover = event => {
+        if (event.pointerType && event.pointerType !== "mouse") return;
+        const x = event.clientX;
+        const y = event.clientY;
+        const ordered = archiveCards
+          .map(card => ({card, rect: card.getBoundingClientRect()}))
+          .filter(item => x >= item.rect.left && x <= item.rect.right)
+          .sort((a, b) => a.rect.top - b.rect.top);
+        let hit = null;
+        for (let i = 0; i < ordered.length; i++) {
+          const current = ordered[i];
+          const nextTop = i + 1 < ordered.length ? ordered[i + 1].rect.top : current.rect.bottom;
+          if (y >= current.rect.top && y < Math.min(current.rect.bottom, nextTop)) {
+            hit = current.card;
+            break;
+          }
+        }
+        setArchiveHover(hit);
+      };
+      archivesGrid.addEventListener("pointermove", updateArchiveHover);
+      archivesGrid.addEventListener("pointerleave", () => setArchiveHover(null));
       archivesGrid.addEventListener("focusin", event => {
         const card = event.target.closest(".project");
         if (card) setArchiveHover(card);
