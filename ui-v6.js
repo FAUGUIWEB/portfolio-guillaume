@@ -422,6 +422,8 @@ const modal =
         let wheelVelocity = 0;
         let hoverDirection = 0;
         let hoverVelocity = 0;
+        let isArrowAnimating = false;
+        let arrowAnimationFrame = 0;
         let lastFrame = 0;
         let lastActiveUpdate = 0;
         let pointerDown = false;
@@ -471,7 +473,7 @@ const modal =
           const dt = Math.min((timestamp - lastFrame) / 1000, .05);
           lastFrame = timestamp;
 
-          if (!pointerDown && timestamp > resumeAt) {
+          if (!pointerDown && !isArrowAnimating && timestamp > resumeAt) {
             // Integrate a damped velocity for continuous autoplay and fluid wheel momentum.
             const targetHoverVelocity = Math.sign(hoverDirection) * Math.pow(Math.abs(hoverDirection), 0.62) * 820;
             hoverVelocity += (targetHoverVelocity - hoverVelocity) * (1 - Math.exp(-5.5 * dt));
@@ -490,24 +492,59 @@ const modal =
         requestAnimationFrame(animate);
 
         const moveByCard = direction => {
-          // Find the card nearest the viewport center, then center its immediate
-          // neighbour. This avoids relying on transformed visual card widths.
-          updateActiveCard();
-          const active = newDropGrid.querySelector(".new-drop-card.is-active");
-          const target = active && (direction > 0 ? active.nextElementSibling : active.previousElementSibling);
-          if (!target || !target.classList.contains("new-drop-card")) return;
+          const cards = Array.from(newDropGrid.querySelectorAll(".new-drop-card"));
+          if (!cards.length) return;
 
-          const viewport = newDropGrid.getBoundingClientRect();
-          const targetRect = target.getBoundingClientRect();
-          const viewportCenter = viewport.left + newDropGrid.clientWidth / 2;
-          const targetCenter = targetRect.left + targetRect.width / 2;
-          const destination = newDropGrid.scrollLeft + targetCenter - viewportCenter;
-
-          resumeAt = performance.now() + 950;
-          newDropGrid.scrollTo({
-            left: destination,
-            behavior: "smooth"
+          // Use layout coordinates (offsetLeft/offsetWidth), not transformed
+          // bounding boxes, to identify and center exactly one adjacent card.
+          const currentCenter = newDropGrid.scrollLeft + newDropGrid.clientWidth / 2;
+          let nearestIndex = 0;
+          let nearestDistance = Infinity;
+          cards.forEach((card, index) => {
+            const center = card.offsetLeft + card.offsetWidth / 2;
+            const distance = Math.abs(center - currentCenter);
+            if (distance < nearestDistance) {
+              nearestDistance = distance;
+              nearestIndex = index;
+            }
           });
+
+          const target = cards[nearestIndex + direction];
+          if (!target) return;
+
+          const startLeft = newDropGrid.scrollLeft;
+          const destination = target.offsetLeft + target.offsetWidth / 2 - newDropGrid.clientWidth / 2;
+          const distance = destination - startLeft;
+          const duration = 620;
+          const startedAt = performance.now();
+
+          if (arrowAnimationFrame) cancelAnimationFrame(arrowAnimationFrame);
+          isArrowAnimating = true;
+          wheelVelocity = 0;
+          hoverVelocity = 0;
+          hoverDirection = 0;
+
+          const easeInOut = t => t < .5
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+          const step = now => {
+            const progress = Math.min(1, (now - startedAt) / duration);
+            newDropGrid.scrollLeft = startLeft + distance * easeInOut(progress);
+            updateActiveCard();
+
+            if (progress < 1) {
+              arrowAnimationFrame = requestAnimationFrame(step);
+            } else {
+              newDropGrid.scrollLeft = destination;
+              normalizeLoop();
+              updateActiveCard();
+              isArrowAnimating = false;
+              arrowAnimationFrame = 0;
+              resumeAt = performance.now() + 450;
+            }
+          };
+          arrowAnimationFrame = requestAnimationFrame(step);
         };
         document.getElementById("newDropPrev")?.addEventListener("click", () => moveByCard(-1));
         document.getElementById("newDropNext")?.addEventListener("click", () => moveByCard(1));
