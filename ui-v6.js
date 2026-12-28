@@ -404,7 +404,7 @@ const modal =
         const measureLoop = () => {
           loopWidth = originalCards.reduce((sum, card) => {
             const style = getComputedStyle(newDropGrid);
-            return sum + card.getBoundingClientRect().width + (parseFloat(style.columnGap) || 0);
+            return sum + card.offsetWidth + (parseFloat(style.columnGap) || 0);
           }, 0);
           if (loopWidth > 0 && newDropGrid.scrollLeft < loopWidth * .5) {
             newDropGrid.scrollLeft = loopWidth;
@@ -417,7 +417,7 @@ const modal =
           // rather than aligning its left edge with the viewport.
           const firstCard = originalCards[0];
           const centerOffset = firstCard
-            ? (newDropGrid.clientWidth - firstCard.getBoundingClientRect().width) / 2
+            ? (newDropGrid.clientWidth - firstCard.offsetWidth) / 2
             : 0;
           newDropGrid.scrollLeft = Math.max(0, loopWidth - centerOffset);
           updateActiveCard();
@@ -445,7 +445,7 @@ const modal =
           const cards = Array.from(newDropGrid.querySelectorAll(".new-drop-card"));
           if (!cards.length) return;
 
-          // Use untransformed layout positions to find the featured card and side-card ranks.
+          // The grid is positioned, so offsetLeft and scrollLeft share the same coordinate system.
           const centers = cards.map(card => card.offsetLeft + card.offsetWidth / 2);
           let closestIndex = 0;
           let closestDistance = Infinity;
@@ -462,29 +462,28 @@ const modal =
             const distance = Math.abs(signed);
             const rank = Math.abs(index - closestIndex);
             const curve = Math.min(distance, 1.65);
-            const angle = Math.max(-76, Math.min(76, -signed * 52));
-            const scale = Math.max(.68, .98 - curve * .22);
-            const opacity = Math.max(.10, 1 - curve * .56);
-            const depth = Math.max(-290, 105 - curve * 235);
+            const angle = Math.max(-68, Math.min(68, -signed * 46));
+            const scale = Math.max(.68, .98 - curve * .20);
+            const opacity = Math.max(.14, 1 - curve * .50);
+            const depth = Math.max(-250, 90 - curve * 205);
 
-            // Keep the featured card and its immediate neighbors clear.
-            // Pull only the second and further side cards inward, layering them behind.
-            const overlap = rank < 2 ? 0 : Math.min(card.offsetWidth * .58, (rank - 1) * card.offsetWidth * .48);
+            // Strong side stack: every side card moves inward. The active card is always layered above them.
+            const overlap = rank === 0 ? 0 : Math.min(card.offsetWidth * .82, rank * card.offsetWidth * .42);
             const shift = -Math.sign(signed) * overlap;
             card.style.setProperty("--feed-shift", `${shift.toFixed(1)}px`);
-            card.style.zIndex = String(Math.max(1, 50 - rank * 5));
+            card.style.zIndex = String(Math.max(1, 80 - rank * 8));
             card.style.setProperty("--feed-rotate", `${angle.toFixed(2)}deg`);
             card.style.setProperty("--feed-scale", scale.toFixed(3));
             card.style.setProperty("--feed-opacity", opacity.toFixed(3));
             card.style.setProperty("--feed-depth", `${depth.toFixed(1)}px`);
-            card.style.setProperty("--feed-brightness", Math.max(.18, 1 - curve * .48).toFixed(3));
+            card.style.setProperty("--feed-brightness", Math.max(.22, 1 - curve * .42).toFixed(3));
           });
 
           cards.forEach(card => card.classList.remove("is-active"));
           const active = cards[closestIndex];
           if (active) {
             active.classList.add("is-active");
-            active.style.zIndex = "100";
+            active.style.zIndex = "120";
           }
         }
 
@@ -595,14 +594,7 @@ const modal =
           hoverDirection = 0;
         });
 
-        // Forward vertical wheel/trackpad gestures to the page explicitly.
-        // Horizontal gestures remain available for the carousel.
-        newDropGrid.addEventListener("wheel", event => {
-          if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-            event.preventDefault();
-            window.scrollBy({ top: event.deltaY, left: 0, behavior: "auto" });
-          }
-        }, { passive: false });
+        // Leave wheel and touch scrolling to the browser; this avoids hijacking vertical page scroll on phones.
 
         newDropGrid.addEventListener("pointerdown", event => {
           if (event.pointerType === "mouse" && event.button !== 0) return;
