@@ -500,25 +500,34 @@ const modal =
         document.getElementById("newDropPrev")?.addEventListener("click", () => moveByCard(-1));
         document.getElementById("newDropNext")?.addEventListener("click", () => moveByCard(1));
 
-        // Keep the page's native vertical wheel scrolling available over THE FEED.
-        // On desktop, hovering near either edge gently steers the carousel.
-        newDropGrid.addEventListener("pointermove", event => {
+        // Hover steering is attached to the whole carousel, not only the scrolling strip.
+        const carouselArea = newDropGrid.closest(".new-drop-carousel") || newDropGrid;
+        carouselArea.addEventListener("pointermove", event => {
           if (event.pointerType !== "mouse" || pointerDown) return;
-          const rect = newDropGrid.getBoundingClientRect();
-          const edgeZone = Math.min(190, rect.width * .22);
+          const rect = carouselArea.getBoundingClientRect();
+          const edgeZone = Math.min(220, rect.width * .24);
           const leftDistance = event.clientX - rect.left;
           const rightDistance = rect.right - event.clientX;
-          if (leftDistance < edgeZone) {
-            hoverDirection = -Math.pow(1 - Math.max(0, leftDistance) / edgeZone, 1.35);
-          } else if (rightDistance < edgeZone) {
-            hoverDirection = Math.pow(1 - Math.max(0, rightDistance) / edgeZone, 1.35);
+          if (leftDistance >= 0 && leftDistance < edgeZone) {
+            hoverDirection = -Math.pow(1 - leftDistance / edgeZone, 1.15);
+          } else if (rightDistance >= 0 && rightDistance < edgeZone) {
+            hoverDirection = Math.pow(1 - rightDistance / edgeZone, 1.15);
           } else {
             hoverDirection = 0;
           }
         });
-        newDropGrid.addEventListener("pointerleave", event => {
-          if (event.pointerType === "mouse") hoverDirection = 0;
+        carouselArea.addEventListener("pointerleave", () => {
+          hoverDirection = 0;
         });
+
+        // Forward vertical wheel/trackpad gestures to the page explicitly.
+        // Horizontal gestures remain available for the carousel.
+        newDropGrid.addEventListener("wheel", event => {
+          if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+            event.preventDefault();
+            window.scrollBy({ top: event.deltaY, left: 0, behavior: "auto" });
+          }
+        }, { passive: false });
 
         newDropGrid.addEventListener("pointerdown", event => {
           if (event.pointerType === "mouse" && event.button !== 0) return;
