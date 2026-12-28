@@ -686,14 +686,13 @@ const modal =
       });
       archivesGrid.addEventListener("pointerleave", () => setArchiveHover(null));
       archivesGrid.addEventListener("click", event => {
-        const card = getArchiveCardAt(event.clientX, event.clientY);
-        if (!card) return;
-        const handler = card.getAttribute("onclick") || "";
-        const videoId = handler.match(/openVideo\(['"]([^'"]+)['"]\)/)?.[1];
-        if (!videoId) return;
+        // The hovered card has already been resolved before its lift animation
+        // changes its bounding box. Prefer it over recalculating after the lift.
+        const card = activeArchiveCard || event.target.closest(".project");
+        if (!card || !archivesGrid.contains(card)) return;
         event.preventDefault();
-        event.stopPropagation();
-        if (typeof window.openVideo === "function") window.openVideo(videoId);
+        event.stopImmediatePropagation();
+        if (typeof card.onclick === "function") card.onclick.call(card, event);
       }, true);
       archivesGrid.addEventListener("focusin", event => {
         const card = event.target.closest(".project");
