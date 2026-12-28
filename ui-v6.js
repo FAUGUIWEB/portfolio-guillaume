@@ -467,16 +467,22 @@ const modal =
             const opacity = Math.max(.14, 1 - curve * .50);
             const depth = Math.max(-250, 90 - curve * 205);
 
-            // Strong side stack: every side card moves inward. The active card is always layered above them.
-            const overlap = rank === 0 ? 0 : Math.min(card.offsetWidth * .82, rank * card.offsetWidth * .42);
+            // Keep the featured card and its immediate neighbours separated.
+            // Only cards from rank 2 outward move inward, stacking over one another.
+            const mobile = window.matchMedia("(max-width: 800px)").matches;
+            const gap = parseFloat(getComputedStyle(newDropGrid).columnGap) || 0;
+            const overlapPerStep = card.offsetWidth * (mobile ? .56 : .62) + gap;
+            const overlap = rank <= 1 ? 0 : (rank - 1) * overlapPerStep;
             const shift = -Math.sign(signed) * overlap;
+            const responsiveAngle = mobile ? angle * .72 : angle;
+            const responsiveDepth = mobile ? Math.max(-145, 48 - curve * 125) : depth;
             card.style.setProperty("--feed-shift", `${shift.toFixed(1)}px`);
-            card.style.zIndex = String(Math.max(1, 80 - rank * 8));
-            card.style.setProperty("--feed-rotate", `${angle.toFixed(2)}deg`);
-            card.style.setProperty("--feed-scale", scale.toFixed(3));
+            card.style.zIndex = String(Math.max(1, 90 - rank * 10));
+            card.style.setProperty("--feed-rotate", `${responsiveAngle.toFixed(2)}deg`);
+            card.style.setProperty("--feed-scale", (mobile ? Math.max(.76, .96 - curve * .14) : scale).toFixed(3));
             card.style.setProperty("--feed-opacity", opacity.toFixed(3));
-            card.style.setProperty("--feed-depth", `${depth.toFixed(1)}px`);
-            card.style.setProperty("--feed-brightness", Math.max(.22, 1 - curve * .42).toFixed(3));
+            card.style.setProperty("--feed-depth", `${responsiveDepth.toFixed(1)}px`);
+            card.style.setProperty("--feed-brightness", Math.max(.28, 1 - curve * .38).toFixed(3));
           });
 
           cards.forEach(card => card.classList.remove("is-active"));
