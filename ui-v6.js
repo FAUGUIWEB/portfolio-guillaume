@@ -754,56 +754,61 @@ const modal =
     updateNewDropArrows();
 
 
-/* Desktop scroll easing: damped spring with a longer, natural ease-out. */
+/* Desktop mouse-wheel easing: custom damped motion, independent from CSS smooth scrolling. */
 (() => {
-  if (window.innerWidth < 801 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.innerWidth < 801) return;
+
+  const root = document.documentElement;
+  const body = document.body;
+  root.style.setProperty("scroll-behavior", "auto", "important");
+  body.style.setProperty("scroll-behavior", "auto", "important");
 
   let targetY = window.scrollY;
   let currentY = window.scrollY;
   let velocityY = 0;
   let frame = 0;
-  let previousTime = 0;
+  let lastTime = 0;
 
   const animate = now => {
-    if (!previousTime) previousTime = now;
-    const dt = Math.min((now - previousTime) / 1000, 0.032);
-    previousTime = now;
+    if (!lastTime) lastTime = now;
+    const dt = Math.min((now - lastTime) / 1000, 0.032);
+    lastTime = now;
 
-    // A damped spring gives the scroll a soft arrival and gradual deceleration.
     const displacement = targetY - currentY;
-    const acceleration = displacement * 34 - velocityY * 10.5;
+    const acceleration = displacement * 15 - velocityY * 7.8;
     velocityY += acceleration * dt;
     currentY += velocityY * dt;
 
-    if (Math.abs(targetY - currentY) < 0.35 && Math.abs(velocityY) < 3) {
+    if (Math.abs(targetY - currentY) < 0.5 && Math.abs(velocityY) < 4) {
       currentY = targetY;
       velocityY = 0;
-      window.scrollTo({ top: currentY, left: 0, behavior: "instant" });
+      window.scrollTo(0, currentY);
       frame = 0;
-      previousTime = 0;
+      lastTime = 0;
       return;
     }
-    window.scrollTo({ top: currentY, left: 0, behavior: "instant" });
+    window.scrollTo(0, currentY);
     frame = requestAnimationFrame(animate);
   };
 
   document.addEventListener("wheel", event => {
-    if (event.ctrlKey || event.metaKey || document.body.style.overflow === "hidden") return;
-    if (event.deltaY === 0) return;
-    if (event.deltaX && Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    if (event.ctrlKey || event.metaKey || body.style.overflow === "hidden") return;
+    if (!event.deltaY || (event.deltaX && Math.abs(event.deltaX) > Math.abs(event.deltaY))) return;
     if (event.target instanceof Element && event.target.closest(
       ".new-drop-grid, .modal, input, textarea, select, [data-native-scroll]"
     )) return;
 
     event.preventDefault();
-    const scale = event.deltaMode === 1 ? 42 : event.deltaMode === 2 ? window.innerHeight : 1;
-    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const delta = event.deltaMode === 1 ? event.deltaY * 42 :
+      event.deltaMode === 2 ? event.deltaY * window.innerHeight : event.deltaY;
+    const maxY = Math.max(0, root.scrollHeight - window.innerHeight);
+
     if (!frame) {
       currentY = window.scrollY;
       targetY = currentY;
       velocityY = 0;
     }
-    targetY = Math.max(0, Math.min(maxY, targetY + event.deltaY * scale * 1.08));
+    targetY = Math.max(0, Math.min(maxY, targetY + delta * 1.35));
     if (!frame) frame = requestAnimationFrame(animate);
   }, { passive: false, capture: true });
 })();
