@@ -1118,3 +1118,82 @@
   .archives-section .thumbnail,
   .archives-section .thumbnail-wrapper{transition:none!important;}
 }
+
+
+/* ARCHIVES — overhead vinyl bin, with details tracking the selected sleeve. */
+.archives-section .grid{
+  perspective:1100px;
+  perspective-origin:50% 12%;
+  transform-style:preserve-3d;
+  padding-top:150px;
+  padding-bottom:76px;
+  overflow-x:auto;
+  overflow-y:visible;
+}
+.archives-section .project,
+.archives-section .project:nth-child(n){
+  position:relative;
+  transform:rotateX(42deg);
+  transform-origin:center bottom;
+  transform-style:preserve-3d;
+  transition:transform .48s cubic-bezier(.2,.7,.2,1),filter .42s ease;
+  z-index:1;
+}
+.archives-section .project:hover,
+.archives-section .project:focus-visible{
+  transform:translateY(-28px) rotateX(42deg);
+  z-index:1;
+}
+.archives-section .project-info{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:calc(100% + 20px);
+  margin:0;
+  padding:0 4px;
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:rotateX(-42deg) translateY(12px);
+  transform-origin:center bottom;
+  transition:opacity .28s ease,transform .38s cubic-bezier(.2,.7,.2,1),visibility .28s ease;
+}
+.archives-section .project:hover .project-info,
+.archives-section .project:focus-visible .project-info{
+  opacity:1;
+  visibility:visible;
+  transform:rotateX(-42deg) translateY(0);
+}
+.archives-section .project-title{
+  font-size:clamp(20px,2vw,26px);
+  line-height:.98;
+}
+.archives-section .project-client{
+  margin-top:5px;
+  font-size:10px;
+}
+.archives-section .project-tag{
+  margin-top:7px;
+  padding:4px 8px;
+  font-size:8px;
+}
+@media(max-width:900px){
+  .archives-section .grid{padding-top:132px;}
+  .archives-section .project,
+  .archives-section .project:nth-child(n){transform:rotateX(38deg);}
+  .archives-section .project:hover,
+  .archives-section .project:focus-visible{transform:translateY(-18px) rotateX(38deg);}
+  .archives-section .project-info{transform:rotateX(-38deg) translateY(10px);}
+  .archives-section .project:hover .project-info,
+  .archives-section .project:focus-visible .project-info{transform:rotateX(-38deg) translateY(0);}
+}
+@media(max-width:700px){
+  .archives-section .grid{padding-top:112px;padding-bottom:48px;}
+  .archives-section .project-info{bottom:calc(100% + 12px);}
+  .archives-section .project-title{font-size:clamp(17px,4vw,21px);}
+  .archives-section .project-client{font-size:9px;}
+}
+@media(hover:none){
+  .archives-section .project-info{display:none;}
+}
