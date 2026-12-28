@@ -510,3 +510,33 @@
   .archives-section .thumbnail,
   .archives-section .project-info{transition:none!important}
 }
+
+
+/* ARCHIVES — reliable hover fallback, without moving neighboring projects. */
+.archives-section .project:hover,
+.archives-section .project:focus-visible{
+  z-index:20;
+  transform:translateY(-46px) rotateX(48deg);
+}
+.archives-section .project:hover .thumbnail,
+.archives-section .project:focus-visible .thumbnail{
+  filter:grayscale(0) brightness(1.08) saturate(1.08);
+}
+.archives-section .project:hover .project-info,
+.archives-section .project:focus-visible .project-info{
+  opacity:1;
+  visibility:visible;
+  transform:rotateX(-48deg) translateY(0);
+}
+@media(max-width:900px){
+  .archives-section .project:hover,
+  .archives-section .project:focus-visible{transform:translateY(-38px) rotateX(44deg)}
+  .archives-section .project:hover .project-info,
+  .archives-section .project:focus-visible .project-info{transform:rotateX(-44deg) translateY(0)}
+}
+@media(max-width:700px){
+  .archives-section .project:hover,
+  .archives-section .project:focus-visible{transform:translateY(-30px) rotateX(40deg)}
+  .archives-section .project:hover .project-info,
+  .archives-section .project:focus-visible .project-info{transform:rotateX(-40deg) translateY(0)}
+}
