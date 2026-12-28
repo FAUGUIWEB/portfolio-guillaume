@@ -420,6 +420,8 @@ const modal =
         // Slow, visible ambient glide (pixels per second).
         let speed = 24;
         let wheelVelocity = 0;
+        let hoverDirection = 0;
+        let hoverVelocity = 0;
         let lastFrame = 0;
         let lastActiveUpdate = 0;
         let pointerDown = false;
@@ -471,7 +473,9 @@ const modal =
 
           if (!pointerDown && timestamp > resumeAt) {
             // Integrate a damped velocity for continuous autoplay and fluid wheel momentum.
-            newDropGrid.scrollLeft += (speed + wheelVelocity) * dt;
+            const targetHoverVelocity = hoverDirection * 230;
+            hoverVelocity += (targetHoverVelocity - hoverVelocity) * (1 - Math.exp(-5.5 * dt));
+            newDropGrid.scrollLeft += (speed + wheelVelocity + hoverVelocity) * dt;
             wheelVelocity *= Math.exp(-5.2 * dt);
             if (Math.abs(wheelVelocity) < 0.15) wheelVelocity = 0;
             normalizeLoop();
@@ -496,14 +500,25 @@ const modal =
         document.getElementById("newDropPrev")?.addEventListener("click", () => moveByCard(-1));
         document.getElementById("newDropNext")?.addEventListener("click", () => moveByCard(1));
 
-        newDropGrid.addEventListener("wheel", event => {
-          const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-          if (!delta) return;
-          event.preventDefault();
-          // Convert wheel input into momentum instead of applying abrupt jumps.
-          wheelVelocity = Math.max(-1500, Math.min(1500, wheelVelocity + delta * 7.5));
-          resumeAt = performance.now() + 90;
-        }, { passive: false });
+        // Keep the page's native vertical wheel scrolling available over THE FEED.
+        // On desktop, hovering near either edge gently steers the carousel.
+        newDropGrid.addEventListener("pointermove", event => {
+          if (event.pointerType !== "mouse" || pointerDown) return;
+          const rect = newDropGrid.getBoundingClientRect();
+          const edgeZone = Math.min(190, rect.width * .22);
+          const leftDistance = event.clientX - rect.left;
+          const rightDistance = rect.right - event.clientX;
+          if (leftDistance < edgeZone) {
+            hoverDirection = -Math.pow(1 - Math.max(0, leftDistance) / edgeZone, 1.35);
+          } else if (rightDistance < edgeZone) {
+            hoverDirection = Math.pow(1 - Math.max(0, rightDistance) / edgeZone, 1.35);
+          } else {
+            hoverDirection = 0;
+          }
+        });
+        newDropGrid.addEventListener("pointerleave", event => {
+          if (event.pointerType === "mouse") hoverDirection = 0;
+        });
 
         newDropGrid.addEventListener("pointerdown", event => {
           if (event.pointerType === "mouse" && event.button !== 0) return;
