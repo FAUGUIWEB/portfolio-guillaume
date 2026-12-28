@@ -21,3 +21,60 @@
 .project[role="button"]{cursor:pointer;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave-title span,.wave-title span::before,.wave-title span::after,.hero-cassette-float,.hero-showreel-card,.hero-showreel::before,.hero-role-line::after{animation:none!important}.hero-title-stage,.hero-cassette-layer,.hero-showreel-tilt{transition:none!important}}
 @media (max-width:768px){.projects,.about,.contact-section{content-visibility:auto;contain-intrinsic-size:900px}}
+
+
+/* THE FEED — continuous interactive carousel */
+.new-drop{overflow:hidden;}
+.new-drop-title{letter-spacing:.015em;}
+.new-drop-carousel{overflow:visible;}
+.new-drop-arrow{display:none!important;}
+.new-drop-grid{
+  align-items:center;
+  gap:clamp(16px,2.2vw,30px);
+  overflow-x:auto;
+  overflow-y:visible;
+  scroll-behavior:auto;
+  scroll-snap-type:none;
+  padding:44px max( calc((100vw - 210px) / 2), 8vw ) 54px;
+  cursor:grab;
+  touch-action:pan-y;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.new-drop-grid.dragging{cursor:grabbing;user-select:none;}
+.new-drop-card{
+  flex:0 0 clamp(150px,17vw,210px);
+  border-radius:4px;
+  transform:scale(.82);
+  opacity:.48;
+  filter:saturate(.78);
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s ease,filter .55s ease,box-shadow .55s ease;
+  will-change:transform,opacity;
+}
+.new-drop-card.is-active{
+  transform:scale(1.13);
+  opacity:1;
+  filter:saturate(1);
+  z-index:2;
+  box-shadow:0 22px 58px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.16);
+}
+.new-drop-card img{pointer-events:none;}
+.new-drop-grid.is-dragging .new-drop-card{transition:none;}
+.archives-section{padding-top:30px;opacity:.88;}
+.archives-section .section-title{
+  font-size:clamp(48px,8vw,112px);
+  opacity:.72;
+  margin-bottom:38px;
+  letter-spacing:.015em;
+}
+.archives-section .project{opacity:.82;filter:saturate(.82);}
+@media(max-width:800px){
+  .new-drop-grid{gap:12px;padding:34px max(calc((100vw - 170px) / 2), 12vw) 42px;}
+  .new-drop-card{flex-basis:150px;}
+  .new-drop-card.is-active{transform:scale(1.12);}
+  .archives-section{padding-top:18px;}
+  .archives-section .section-title{font-size:clamp(46px,14vw,76px);}
+}
+@media(prefers-reduced-motion:reduce){
+  .new-drop-card,.new-drop-card.is-active{transition:none!important;}
+}
