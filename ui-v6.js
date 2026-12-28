@@ -414,7 +414,7 @@ const modal =
           updateActiveCard();
         });
 
-        let speed = 13;
+        let speed = 4.2;
         let wheelBoost = 0;
         let lastFrame = 0;
         let lastActiveUpdate = 0;
@@ -426,23 +426,25 @@ const modal =
         let resumeAt = 0;
 
         function updateActiveCard() {
-          const center = newDropGrid.getBoundingClientRect().left + newDropGrid.clientWidth / 2;
+          const viewport = newDropGrid.getBoundingClientRect();
+          const center = viewport.left + viewport.width / 2;
+          const halfSpan = Math.max(viewport.width * .42, 1);
           let closest = null;
           let closestDistance = Infinity;
           newDropGrid.querySelectorAll(".new-drop-card").forEach(card => {
             const rect = card.getBoundingClientRect();
-            const signed = (rect.left + rect.width / 2 - center) / Math.max(rect.width, 1);
+            const signed = (rect.left + rect.width / 2 - center) / halfSpan;
             const distance = Math.abs(signed);
-            const curve = Math.min(distance, 2.15);
-            const angle = Math.max(-48, Math.min(48, signed * 31));
-            const scale = Math.max(.68, 1.02 - curve * .15);
-            const opacity = Math.max(.30, 1 - curve * .30);
-            card.style.setProperty("--feed-rotate", `${angle}deg`);
-            card.style.setProperty("--feed-lift", `${-Math.min(curve * 13, 25)}px`);
+            const curve = Math.min(distance, 1.65);
+            const angle = Math.max(-62, Math.min(62, -signed * 43));
+            const scale = Math.max(.70, 1.02 - curve * .19);
+            const opacity = Math.max(.12, 1 - curve * .52);
+            const depth = Math.max(-210, 78 - curve * 185);
+            card.style.setProperty("--feed-rotate", `${angle.toFixed(2)}deg`);
             card.style.setProperty("--feed-scale", scale.toFixed(3));
             card.style.setProperty("--feed-opacity", opacity.toFixed(3));
-            card.style.setProperty("--feed-saturation", (1 - curve * .16).toFixed(3));
-            card.style.setProperty("--feed-brightness", (1 - curve * .12).toFixed(3));
+            card.style.setProperty("--feed-depth", `${depth.toFixed(1)}px`);
+            card.style.setProperty("--feed-brightness", Math.max(.18, 1 - curve * .48).toFixed(3));
             if (distance < closestDistance) {
               closestDistance = distance;
               closest = card;
@@ -477,6 +479,17 @@ const modal =
           requestAnimationFrame(animate);
         }
         requestAnimationFrame(animate);
+
+        const moveByCard = direction => {
+          const card = newDropGrid.querySelector(".new-drop-card");
+          const amount = card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(newDropGrid).columnGap) || 0) : 260;
+          newDropGrid.scrollLeft += direction * amount;
+          normalizeLoop();
+          updateActiveCard();
+          resumeAt = performance.now() + 700;
+        };
+        document.getElementById("newDropPrev")?.addEventListener("click", () => moveByCard(-1));
+        document.getElementById("newDropNext")?.addEventListener("click", () => moveByCard(1));
 
         newDropGrid.addEventListener("wheel", event => {
           const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
