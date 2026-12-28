@@ -754,25 +754,30 @@ const modal =
     updateNewDropArrows();
 
 
-/* Desktop scroll easing: intercept vertical wheel input early and animate it. */
+/* Desktop scroll easing: damped spring with a longer, natural ease-out. */
 (() => {
   if (window.innerWidth < 801 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   let targetY = window.scrollY;
   let currentY = window.scrollY;
+  let velocityY = 0;
   let frame = 0;
   let previousTime = 0;
 
   const animate = now => {
     if (!previousTime) previousTime = now;
-    const dt = Math.min((now - previousTime) / 1000, 0.05);
+    const dt = Math.min((now - previousTime) / 1000, 0.032);
     previousTime = now;
-    // Smooth, longer glide with a gentle ease-out.
-    const blend = 1 - Math.exp(-5.2 * dt);
-    currentY += (targetY - currentY) * blend;
 
-    if (Math.abs(targetY - currentY) < 0.5) {
+    // A damped spring gives the scroll a soft arrival and gradual deceleration.
+    const displacement = targetY - currentY;
+    const acceleration = displacement * 34 - velocityY * 10.5;
+    velocityY += acceleration * dt;
+    currentY += velocityY * dt;
+
+    if (Math.abs(targetY - currentY) < 0.35 && Math.abs(velocityY) < 3) {
       currentY = targetY;
+      velocityY = 0;
       window.scrollTo(0, currentY);
       frame = 0;
       previousTime = 0;
@@ -790,15 +795,15 @@ const modal =
       ".new-drop-grid, .modal, input, textarea, select, [data-native-scroll]"
     )) return;
 
-    // Apply to every vertical mouse-wheel/trackpad delta on desktop.
     event.preventDefault();
     const scale = event.deltaMode === 1 ? 42 : event.deltaMode === 2 ? window.innerHeight : 1;
     const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     if (!frame) {
       currentY = window.scrollY;
       targetY = currentY;
+      velocityY = 0;
     }
-    targetY = Math.max(0, Math.min(maxY, targetY + event.deltaY * scale * 1.12));
+    targetY = Math.max(0, Math.min(maxY, targetY + event.deltaY * scale * 1.08));
     if (!frame) frame = requestAnimationFrame(animate);
   }, { passive: false, capture: true });
 })();
