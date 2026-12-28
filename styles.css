@@ -315,3 +315,21 @@
 @media(prefers-reduced-motion:reduce){
   .archives-section .thumbnail{transition:none!important;}
 }
+
+
+/* THE FEED — tighter overlapping stack on the curved sides */
+.new-drop-grid{
+  gap:clamp(-118px,-7vw,-48px);
+}
+.new-drop-card{
+  position:relative;
+  flex-shrink:0;
+}
+.new-drop-card.is-active{
+  transform:translateZ(105px) rotateY(0deg) scale(1.10);
+  z-index:60;
+}
+@media(max-width:800px){
+  .new-drop-grid{gap:-38px;}
+  .new-drop-card.is-active{transform:translateZ(72px) rotateY(0deg) scale(1.08);}
+}
