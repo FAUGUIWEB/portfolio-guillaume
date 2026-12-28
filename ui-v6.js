@@ -754,25 +754,24 @@ const modal =
     updateNewDropArrows();
 
 
-/* Desktop scroll easing: smooth mouse wheels and trackpads while leaving THE FEED native. */
+/* Desktop scroll easing: intercept vertical wheel input early and animate it. */
 (() => {
-  const desktopWheel = window.matchMedia("(min-width: 801px) and (hover: hover) and (pointer: fine)");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!desktopWheel.matches || reducedMotion.matches) return;
+  if (window.innerWidth < 801 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   let targetY = window.scrollY;
   let currentY = window.scrollY;
   let frame = 0;
   let previousTime = 0;
 
-  const animateWheelScroll = now => {
+  const animate = now => {
     if (!previousTime) previousTime = now;
     const dt = Math.min((now - previousTime) / 1000, 0.05);
     previousTime = now;
-    // A longer ease gives the scroll a noticeably softer, more deliberate glide.
-    currentY += (targetY - currentY) * (1 - Math.exp(-7.2 * dt));
+    // Smooth, longer glide with a gentle ease-out.
+    const blend = 1 - Math.exp(-5.2 * dt);
+    currentY += (targetY - currentY) * blend;
 
-    if (Math.abs(targetY - currentY) < 0.45) {
+    if (Math.abs(targetY - currentY) < 0.5) {
       currentY = targetY;
       window.scrollTo(0, currentY);
       frame = 0;
@@ -780,28 +779,26 @@ const modal =
       return;
     }
     window.scrollTo(0, currentY);
-    frame = requestAnimationFrame(animateWheelScroll);
+    frame = requestAnimationFrame(animate);
   };
 
-  window.addEventListener("wheel", event => {
-    if (event.ctrlKey || event.metaKey) return;
-    if (document.body.style.overflow === "hidden") return;
+  document.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.metaKey || document.body.style.overflow === "hidden") return;
     if (event.deltaY === 0) return;
-    if (event.deltaX && Math.abs(event.deltaX) > Math.abs(event.deltaY) * 0.85) return;
+    if (event.deltaX && Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     if (event.target instanceof Element && event.target.closest(
       ".new-drop-grid, .modal, input, textarea, select, [data-native-scroll]"
     )) return;
 
-    // Ease both mouse-wheel notches and trackpad gestures, but never hijack horizontal scrolling.
+    // Apply to every vertical mouse-wheel/trackpad delta on desktop.
     event.preventDefault();
-    const unit = event.deltaMode === 1 ? 36 : event.deltaMode === 2 ? window.innerHeight : 1;
-    const delta = event.deltaY * unit;
+    const scale = event.deltaMode === 1 ? 42 : event.deltaMode === 2 ? window.innerHeight : 1;
     const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     if (!frame) {
       currentY = window.scrollY;
       targetY = currentY;
     }
-    targetY = Math.max(0, Math.min(maxY, targetY + delta));
-    if (!frame) frame = requestAnimationFrame(animateWheelScroll);
-  }, { passive: false });
+    targetY = Math.max(0, Math.min(maxY, targetY + event.deltaY * scale * 1.12));
+    if (!frame) frame = requestAnimationFrame(animate);
+  }, { passive: false, capture: true });
 })();
