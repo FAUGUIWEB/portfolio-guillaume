@@ -856,3 +856,26 @@
   .archives-section .project:hover,
   .archives-section .project:focus-visible{transform:translate3d(0,-12px,48px) rotateY(0deg) rotateX(0deg);}
 }
+
+
+/* ARCHIVES — diagonal cascade: each project steps across the stack. */
+.archives-section .project:nth-child(1){transform:translate3d(-72px,0,-34px) rotateY(-9deg) rotateX(1.6deg);}
+.archives-section .project:nth-child(2){transform:translate3d(-48px,0,-20px) rotateY(8deg) rotateX(-1.2deg);}
+.archives-section .project:nth-child(3){transform:translate3d(-24px,0,-7px) rotateY(-7deg) rotateX(1deg);}
+.archives-section .project:nth-child(4){transform:translate3d(0,0,7px) rotateY(7deg) rotateX(-1deg);}
+.archives-section .project:nth-child(5){transform:translate3d(24px,0,20px) rotateY(-8deg) rotateX(1.2deg);}
+.archives-section .project:nth-child(6){transform:translate3d(48px,0,32px) rotateY(9deg) rotateX(-1.4deg);}
+.archives-section .project:nth-child(7){transform:translate3d(72px,0,44px) rotateY(-6deg) rotateX(.8deg);}
+.archives-section .project:hover,
+.archives-section .project:focus-visible{transform:translate3d(0,-24px,115px) rotateY(0deg) rotateX(0deg);}
+@media(max-width:700px){
+  .archives-section .project:nth-child(1){transform:translate3d(-30px,0,-18px) rotateY(-6deg) rotateX(1deg);}
+  .archives-section .project:nth-child(2){transform:translate3d(-20px,0,-10px) rotateY(6deg) rotateX(-.8deg);}
+  .archives-section .project:nth-child(3){transform:translate3d(-10px,0,-3px) rotateY(-5deg) rotateX(.7deg);}
+  .archives-section .project:nth-child(4){transform:translate3d(0,0,4px) rotateY(5deg) rotateX(-.7deg);}
+  .archives-section .project:nth-child(5){transform:translate3d(10px,0,11px) rotateY(-6deg) rotateX(.8deg);}
+  .archives-section .project:nth-child(6){transform:translate3d(20px,0,18px) rotateY(6deg) rotateX(-.8deg);}
+  .archives-section .project:nth-child(7){transform:translate3d(30px,0,25px) rotateY(-5deg) rotateX(.6deg);}
+  .archives-section .project:hover,
+  .archives-section .project:focus-visible{transform:translate3d(0,-12px,48px) rotateY(0deg) rotateX(0deg);}
+}
