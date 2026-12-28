@@ -732,3 +732,38 @@
 .archives-section .grid.archive-clickable *{
   cursor:pointer !important;
 }
+
+
+/* ARCHIVES — oversized title used as a quiet background watermark. */
+.archives-section{
+  isolation:isolate;
+}
+.archives-section .section-title{
+  position:absolute;
+  z-index:0;
+  top:34px;
+  left:50%;
+  width:100%;
+  margin:0;
+  padding:0 12px;
+  transform:translateX(-50%);
+  text-align:center;
+  white-space:nowrap;
+  font-size:clamp(76px,17vw,230px);
+  line-height:.9;
+  letter-spacing:-.075em;
+  color:rgba(255,255,255,.075);
+  opacity:1;
+  pointer-events:none;
+  user-select:none;
+}
+.archives-section .grid{
+  z-index:1;
+}
+@media(max-width:700px){
+  .archives-section .section-title{
+    top:42px;
+    font-size:clamp(64px,18vw,120px);
+    letter-spacing:-.07em;
+  }
+}
