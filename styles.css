@@ -21,3 +21,18 @@
 .project[role="button"]{cursor:pointer;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave-title span,.wave-title span::before,.wave-title span::after,.hero-cassette-float,.hero-showreel-card,.hero-showreel::before,.hero-role-line::after{animation:none!important}.hero-title-stage,.hero-cassette-layer,.hero-showreel-tilt{transition:none!important}}
 @media (max-width:768px){.projects,.about,.contact-section{content-visibility:auto;contain-intrinsic-size:900px}}
+
+
+/* SEO service content — readable, responsive and integrated with the portfolio */
+.seo-services { position: relative; padding: clamp(5rem, 10vw, 9rem) clamp(1.25rem, 6vw, 7rem); background: #080808; color: #fff; }
+.seo-services-inner { max-width: 1180px; margin: 0 auto; }
+.seo-eyebrow { margin: 0 0 1.5rem; color: #ff2b2b; font-size: .72rem; font-weight: 700; letter-spacing: .16em; }
+.seo-services h2 { max-width: 900px; margin: 0 0 1.5rem; font-size: clamp(2.4rem, 6vw, 5.5rem); line-height: .98; letter-spacing: -.045em; text-transform: uppercase; }
+.seo-intro { max-width: 780px; color: rgba(255,255,255,.72); font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.75; }
+.seo-services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3rem); margin: 3.5rem 0; }
+.seo-services-grid article { border-top: 1px solid rgba(255,255,255,.28); padding-top: 1.25rem; }
+.seo-services-grid h3 { margin: 0 0 .85rem; font-size: clamp(1.15rem, 1.8vw, 1.5rem); text-transform: uppercase; }
+.seo-services-grid p, .seo-outro { color: rgba(255,255,255,.68); line-height: 1.75; }
+.seo-outro { max-width: 800px; font-size: 1.05rem; }
+.seo-outro a { color: #fff; text-decoration-color: #ff2b2b; text-underline-offset: .25em; }
+@media (max-width: 760px) { .seo-services-grid { grid-template-columns: 1fr; gap: 1.75rem; margin: 2.5rem 0; } }
