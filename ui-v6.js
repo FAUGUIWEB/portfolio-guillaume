@@ -658,29 +658,22 @@ const modal =
       }
     }
 
-    // ARCHIVES: delegate hover state so overlapping sleeves do not flicker.
+    // ARCHIVES: one active card at a time; neighboring cards never move.
     const archivesGrid = document.querySelector(".archives-section .grid");
     if (archivesGrid) {
       const archiveCards = Array.from(archivesGrid.querySelectorAll(".project"));
       const setArchiveHover = card => {
-        archiveCards.forEach(item => item.classList.remove("is-hovered", "is-neighbor-before", "is-neighbor-after"));
-        if (!card) return;
-        const index = archiveCards.indexOf(card);
-        if (index < 0) return;
-        card.classList.add("is-hovered");
-        archiveCards[index - 1]?.classList.add("is-neighbor-before");
-        archiveCards[index + 1]?.classList.add("is-neighbor-after");
+        archiveCards.forEach(item => item.classList.toggle("is-hovered", item === card));
       };
       archivesGrid.addEventListener("pointerover", event => {
         if (event.pointerType !== "mouse") return;
         const card = event.target.closest(".project");
-        if (card && archivesGrid.contains(card) && !card.classList.contains("is-hovered")) setArchiveHover(card);
+        if (card && archivesGrid.contains(card)) setArchiveHover(card);
       });
       archivesGrid.addEventListener("pointerout", event => {
         if (event.pointerType !== "mouse") return;
-        const card = event.target.closest(".project");
         const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest(".project") : null;
-        if (card && card !== next && !next) setArchiveHover(null);
+        if (!next || !archivesGrid.contains(next)) setArchiveHover(null);
       });
       archivesGrid.addEventListener("focusin", event => {
         const card = event.target.closest(".project");
