@@ -537,13 +537,14 @@ const modal =
           startScroll = newDropGrid.scrollLeft;
           dragged = false;
           newDropGrid.classList.add("dragging","is-dragging");
-          newDropGrid.setPointerCapture(pointerId);
+          // Do not capture the pointer on the carousel: pointer capture retargets
+          // clicks to the container and prevents the Instagram anchor from opening.
         });
 
-        newDropGrid.addEventListener("pointermove", event => {
+        document.addEventListener("pointermove", event => {
           if (!pointerDown || event.pointerId !== pointerId) return;
           const delta = event.clientX - startX;
-          if (Math.abs(delta) > 4) dragged = true;
+          if (Math.abs(delta) > 6) dragged = true;
           if (dragged) {
             newDropGrid.scrollLeft = startScroll - delta;
             normalizeLoop();
@@ -558,13 +559,12 @@ const modal =
           resumeAt = performance.now() + 250;
           if (dragged) {
             newDropGrid.dataset.justDragged = "true";
-            setTimeout(() => delete newDropGrid.dataset.justDragged, 180);
+            setTimeout(() => delete newDropGrid.dataset.justDragged, 350);
           }
           pointerId = null;
         }
-        newDropGrid.addEventListener("pointerup", endPointer);
-        newDropGrid.addEventListener("pointercancel", endPointer);
-        newDropGrid.addEventListener("lostpointercapture", endPointer);
+        document.addEventListener("pointerup", endPointer);
+        document.addEventListener("pointercancel", endPointer);
         newDropGrid.addEventListener("click", event => {
           if (newDropGrid.dataset.justDragged === "true") {
             event.preventDefault();
