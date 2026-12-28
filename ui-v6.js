@@ -444,10 +444,11 @@ const modal =
             const signed = (rect.left + rect.width / 2 - center) / halfSpan;
             const distance = Math.abs(signed);
             const curve = Math.min(distance, 1.65);
-            const angle = Math.max(-62, Math.min(62, -signed * 43));
-            const scale = Math.max(.70, 1.02 - curve * .19);
-            const opacity = Math.max(.12, 1 - curve * .52);
-            const depth = Math.max(-210, 78 - curve * 185);
+            const angle = Math.max(-76, Math.min(76, -signed * 52));
+            const scale = Math.max(.68, .98 - curve * .22);
+            const opacity = Math.max(.10, 1 - curve * .56);
+            const depth = Math.max(-290, 105 - curve * 235);
+            card.style.zIndex = String(Math.max(1, 38 - Math.round(distance * 13)));
             card.style.setProperty("--feed-rotate", `${angle.toFixed(2)}deg`);
             card.style.setProperty("--feed-scale", scale.toFixed(3));
             card.style.setProperty("--feed-opacity", opacity.toFixed(3));
@@ -459,7 +460,7 @@ const modal =
             }
           });
           newDropGrid.querySelectorAll(".new-drop-card.is-active").forEach(card => card.classList.remove("is-active"));
-          if (closest) closest.classList.add("is-active");
+          if (closest) { closest.classList.add("is-active"); closest.style.zIndex = "60"; }
         }
 
         function normalizeLoop() {
