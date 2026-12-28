@@ -426,3 +426,15 @@
     backface-visibility:hidden;
   }
 }
+
+
+/* THE FEED — preserve image proportions; depth comes from perspective and rotation only. */
+.new-drop-grid{
+  perspective:1100px;
+  perspective-origin:50% 50%;
+  transform-style:preserve-3d;
+}
+.new-drop-grid .new-drop-card{
+  scale:1;
+  transform-style:preserve-3d;
+}
