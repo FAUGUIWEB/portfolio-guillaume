@@ -430,7 +430,7 @@
 
 /* THE FEED — preserve image proportions; depth comes from perspective and rotation only. */
 .new-drop-grid{
-  perspective:1100px;
+  perspective:1600px;
   perspective-origin:50% 50%;
   transform-style:preserve-3d;
 }
