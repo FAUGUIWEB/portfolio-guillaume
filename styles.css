@@ -1290,3 +1290,108 @@
   .archives-section .project-client{font-size:9px;}
 }
 @media(hover:none){.archives-section .project-info{display:none;}}
+
+
+/* ARCHIVES — corrected reverse-depth stack and reliable hover hit-testing. */
+.archives-section .grid{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  overflow:visible;
+  perspective:900px;
+  perspective-origin:50% 88%;
+  transform-style:preserve-3d;
+  isolation:isolate;
+  padding:155px 20px 110px;
+}
+.archives-section .project,
+.archives-section .project:nth-child(n){
+  position:relative;
+  flex:0 0 auto;
+  width:min(48vw,360px);
+  margin:0 0 -255px;
+  transform:rotateX(-48deg);
+  transform-origin:center bottom;
+  transform-style:preserve-3d;
+  transition:transform .42s cubic-bezier(.2,.7,.2,1),filter .42s ease;
+  filter:brightness(.88);
+}
+.archives-section .project:nth-child(1){z-index:7;}
+.archives-section .project:nth-child(2){z-index:8;}
+.archives-section .project:nth-child(3){z-index:9;}
+.archives-section .project:nth-child(4){z-index:10;}
+.archives-section .project:nth-child(5){z-index:11;}
+.archives-section .project:nth-child(6){z-index:12;}
+.archives-section .project:nth-child(7){z-index:13;}
+.archives-section .project:last-child{margin-bottom:0;}
+.archives-section .project:hover,
+.archives-section .project:focus-visible{
+  z-index:30;
+  transform:translateY(-34px) rotateX(-48deg);
+  filter:brightness(1);
+}
+.archives-section .project:hover .thumbnail,
+.archives-section .project:focus-visible .thumbnail{
+  filter:grayscale(0) brightness(1.1) saturate(1.1) contrast(1.02);
+}
+.archives-section .project:has(+ .project:hover),
+.archives-section .project:has(+ .project:focus-visible){
+  transform:translateX(-20px) translateY(-10px) rotateX(-48deg);
+}
+.archives-section .project:hover + .project,
+.archives-section .project:focus-visible + .project{
+  transform:translateX(20px) translateY(10px) rotateX(-48deg);
+}
+.archives-section .project-info{
+  position:absolute;
+  left:0;right:0;
+  bottom:calc(100% + 20px);
+  margin:0;
+  padding:0 4px;
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:rotateX(48deg) translateY(12px);
+  transform-origin:center bottom;
+  transition:opacity .28s ease,transform .38s cubic-bezier(.2,.7,.2,1),visibility .28s ease;
+}
+.archives-section .project:hover .project-info,
+.archives-section .project:focus-visible .project-info{
+  opacity:1;
+  visibility:visible;
+  transform:rotateX(48deg) translateY(0);
+}
+@media(max-width:900px){
+  .archives-section .grid{padding-top:135px;padding-bottom:82px;perspective:780px;}
+  .archives-section .project,
+  .archives-section .project:nth-child(n){width:min(58vw,330px);margin-bottom:-220px;transform:rotateX(-44deg);}
+  .archives-section .project:nth-child(1){z-index:7;}
+  .archives-section .project:nth-child(2){z-index:8;}
+  .archives-section .project:nth-child(3){z-index:9;}
+  .archives-section .project:nth-child(4){z-index:10;}
+  .archives-section .project:nth-child(5){z-index:11;}
+  .archives-section .project:nth-child(6){z-index:12;}
+  .archives-section .project:nth-child(7){z-index:13;}
+  .archives-section .project:hover,
+  .archives-section .project:focus-visible{z-index:30;transform:translateY(-24px) rotateX(-44deg);}
+  .archives-section .project:has(+ .project:hover),
+  .archives-section .project:has(+ .project:focus-visible){transform:translateX(-12px) translateY(-8px) rotateX(-44deg);}
+  .archives-section .project:hover + .project,
+  .archives-section .project:focus-visible + .project{transform:translateX(12px) translateY(8px) rotateX(-44deg);}
+  .archives-section .project-info{transform:rotateX(44deg) translateY(10px);}
+  .archives-section .project:hover .project-info,
+  .archives-section .project:focus-visible .project-info{transform:rotateX(44deg) translateY(0);}
+}
+@media(max-width:700px){
+  .archives-section .grid{padding:112px 12px 58px;}
+  .archives-section .project,
+  .archives-section .project:nth-child(n){width:min(76vw,290px);margin-bottom:-185px;}
+  .archives-section .project:last-child{margin-bottom:0;}
+  .archives-section .project-info{bottom:calc(100% + 12px);}
+}
+@media(hover:none){
+  .archives-section .project-info{display:none;}
+  .archives-section .project:hover .thumbnail{filter:grayscale(1) brightness(.84) contrast(1.04);}
+}
