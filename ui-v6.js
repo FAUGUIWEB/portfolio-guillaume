@@ -440,36 +440,52 @@ const modal =
         let resumeAt = 0;
 
         function updateActiveCard() {
-          const viewport = newDropGrid.getBoundingClientRect();
-          const center = viewport.left + viewport.width / 2;
-          const halfSpan = Math.max(viewport.width * .42, 1);
-          let closest = null;
+          const viewportWidth = newDropGrid.clientWidth;
+          const center = newDropGrid.scrollLeft + viewportWidth / 2;
+          const cards = Array.from(newDropGrid.querySelectorAll(".new-drop-card"));
+          if (!cards.length) return;
+
+          // Use untransformed layout positions to find the featured card and side-card ranks.
+          const centers = cards.map(card => card.offsetLeft + card.offsetWidth / 2);
+          let closestIndex = 0;
           let closestDistance = Infinity;
-          newDropGrid.querySelectorAll(".new-drop-card").forEach(card => {
-            const rect = card.getBoundingClientRect();
-            const signed = (rect.left + rect.width / 2 - center) / halfSpan;
+          centers.forEach((cardCenter, index) => {
+            const distance = Math.abs(cardCenter - center);
+            if (distance < closestDistance) {
+              closestDistance = distance;
+              closestIndex = index;
+            }
+          });
+
+          cards.forEach((card, index) => {
+            const signed = (centers[index] - center) / Math.max(viewportWidth * .42, 1);
             const distance = Math.abs(signed);
+            const rank = Math.abs(index - closestIndex);
             const curve = Math.min(distance, 1.65);
             const angle = Math.max(-76, Math.min(76, -signed * 52));
             const scale = Math.max(.68, .98 - curve * .22);
             const opacity = Math.max(.10, 1 - curve * .56);
             const depth = Math.max(-290, 105 - curve * 235);
-            // Move only outer cards inward with transforms (not layout margins), leaving the center clear.
-            const sideOverlap = Math.min(116, Math.max(0, (distance - .42) * 132));
-            card.style.setProperty("--feed-shift", `${(-Math.sign(signed) * sideOverlap).toFixed(1)}px`);
-            card.style.zIndex = String(Math.max(1, 38 - Math.round(distance * 13)));
+
+            // Keep the featured card and its immediate neighbors clear.
+            // Pull only the second and further side cards inward, layering them behind.
+            const overlap = rank < 2 ? 0 : Math.min(card.offsetWidth * .58, (rank - 1) * card.offsetWidth * .48);
+            const shift = -Math.sign(signed) * overlap;
+            card.style.setProperty("--feed-shift", `${shift.toFixed(1)}px`);
+            card.style.zIndex = String(Math.max(1, 50 - rank * 5));
             card.style.setProperty("--feed-rotate", `${angle.toFixed(2)}deg`);
             card.style.setProperty("--feed-scale", scale.toFixed(3));
             card.style.setProperty("--feed-opacity", opacity.toFixed(3));
             card.style.setProperty("--feed-depth", `${depth.toFixed(1)}px`);
             card.style.setProperty("--feed-brightness", Math.max(.18, 1 - curve * .48).toFixed(3));
-            if (distance < closestDistance) {
-              closestDistance = distance;
-              closest = card;
-            }
           });
-          newDropGrid.querySelectorAll(".new-drop-card.is-active").forEach(card => card.classList.remove("is-active"));
-          if (closest) { closest.classList.add("is-active"); closest.style.zIndex = "60"; }
+
+          cards.forEach(card => card.classList.remove("is-active"));
+          const active = cards[closestIndex];
+          if (active) {
+            active.classList.add("is-active");
+            active.style.zIndex = "100";
+          }
         }
 
         function normalizeLoop() {
