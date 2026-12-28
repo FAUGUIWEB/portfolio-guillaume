@@ -666,6 +666,7 @@ const modal =
       const setArchiveHover = card => {
         if (card === activeArchiveCard) return;
         activeArchiveCard = card;
+        archivesGrid.classList.toggle("archive-clickable", !!card);
         archiveCards.forEach(item => item.classList.toggle("is-hovered", item === card));
       };
       const getArchiveCardAt = (x, y) => {
