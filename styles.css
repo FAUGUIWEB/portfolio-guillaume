@@ -1168,3 +1168,19 @@ img,video,svg{
     padding-top:54px;
   }
 }
+
+
+/* ARCHIVES heading: reduce the oversized background title a little further. */
+.archives-section .section-title{
+  font-size:clamp(112px,23vw,380px);
+}
+@media (max-width:1100px){
+  .archives-section .section-title{
+    font-size:clamp(84px,23vw,168px);
+  }
+}
+@media (max-width:700px), (hover:none) and (pointer:coarse){
+  .archives-section .section-title{
+    font-size:clamp(62px,16.5vw,118px);
+  }
+}
