@@ -21,6 +21,29 @@ const modal =
         "hidden";
     }
 
+    let heroShowreelSoundOn = false;
+
+    function toggleHeroShowreelSound() {
+      const frame = document.getElementById("heroShowreelPlayer");
+      const button = document.getElementById("heroShowreelSoundButton");
+      if (!frame || !button) return;
+
+      heroShowreelSoundOn = !heroShowreelSoundOn;
+      frame.contentWindow.postMessage(
+        JSON.stringify({
+          event: "command",
+          func: heroShowreelSoundOn ? "unMute" : "mute",
+          args: []
+        }),
+        "https://www.youtube-nocookie.com"
+      );
+
+      const label = button.querySelector(".showreel-hot-text");
+      if (label) label.textContent = heroShowreelSoundOn ? "COUPER LE SON" : "ACTIVER LE SON";
+      button.setAttribute("aria-label", heroShowreelSoundOn ? "Couper le son du showreel" : "Activer le son du showreel");
+      button.setAttribute("aria-pressed", String(heroShowreelSoundOn));
+    }
+
     function closeVideo(event) {
 
       if (
