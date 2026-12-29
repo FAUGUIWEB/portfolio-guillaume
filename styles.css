@@ -1152,3 +1152,19 @@ img,video,svg{
     font-size:clamp(68px,18.5vw,132px);
   }
 }
+
+
+/* ARCHIVES: move the project thumbnails slightly lower to give the heading more breathing room. */
+.archives-section .grid{
+  padding-top:104px;
+}
+@media (max-width:1100px){
+  .archives-section .grid{
+    padding-top:76px;
+  }
+}
+@media (max-width:700px), (hover:none) and (pointer:coarse){
+  .archives-section .grid{
+    padding-top:54px;
+  }
+}
