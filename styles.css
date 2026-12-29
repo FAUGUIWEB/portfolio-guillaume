@@ -1184,3 +1184,29 @@ img,video,svg{
     font-size:clamp(62px,16.5vw,118px);
   }
 }
+
+
+/* Subtle interactive technical grid — kept behind the page content. */
+body{
+  --grid-size:52px;
+  --grid-pointer-x:-1000px;
+  --grid-pointer-y:-1000px;
+  background-color:#050505;
+  background-image:
+    radial-gradient(circle 190px at var(--grid-pointer-x) var(--grid-pointer-y),rgba(255,255,255,.055),rgba(255,43,43,.018) 48%,transparent 100%),
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) 1px,transparent 1.7px),
+    linear-gradient(rgba(255,255,255,.027) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.027) 1px,transparent 1px);
+  background-size:auto, var(--grid-size) var(--grid-size),var(--grid-size) var(--grid-size),var(--grid-size) var(--grid-size);
+  background-attachment:fixed;
+}
+@media (hover:none), (pointer:coarse){
+  body{
+    background-image:
+      radial-gradient(circle at 1px 1px,rgba(255,255,255,.085) 1px,transparent 1.7px),
+      linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+    background-size:var(--grid-size) var(--grid-size);
+    background-attachment:fixed;
+  }
+}
