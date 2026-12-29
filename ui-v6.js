@@ -22,26 +22,70 @@ const modal =
     }
 
     let heroShowreelSoundOn = false;
+    let heroShowreelYTPlayer = null;
+    let heroShowreelYTReady = false;
 
-    function toggleHeroShowreelSound() {
-      const frame = document.getElementById("heroShowreelPlayer");
+    function updateHeroShowreelSoundButton() {
       const button = document.getElementById("heroShowreelSoundButton");
-      if (!frame || !button) return;
-
-      heroShowreelSoundOn = !heroShowreelSoundOn;
-      frame.contentWindow.postMessage(
-        JSON.stringify({
-          event: "command",
-          func: heroShowreelSoundOn ? "unMute" : "mute",
-          args: []
-        }),
-        "https://www.youtube-nocookie.com"
-      );
-
+      if (!button) return;
       const label = button.querySelector(".showreel-hot-text");
       if (label) label.textContent = heroShowreelSoundOn ? "COUPER LE SON" : "ACTIVER LE SON";
       button.setAttribute("aria-label", heroShowreelSoundOn ? "Couper le son du showreel" : "Activer le son du showreel");
       button.setAttribute("aria-pressed", String(heroShowreelSoundOn));
+    }
+
+    function initHeroShowreelPlayer() {
+      const frame = document.getElementById("heroShowreelPlayer");
+      if (!frame || !window.YT || !window.YT.Player || heroShowreelYTPlayer) return;
+      heroShowreelYTPlayer = new window.YT.Player("heroShowreelPlayer", {
+        events: {
+          onReady: function(event) {
+            heroShowreelYTReady = true;
+            event.target.mute();
+            event.target.playVideo();
+            if (heroShowreelSoundOn) event.target.unMute();
+          }
+        }
+      });
+    }
+
+    window.onYouTubeIframeAPIReady = initHeroShowreelPlayer;
+
+    (function loadHeroShowreelAPI() {
+      if (window.YT && window.YT.Player) {
+        initHeroShowreelPlayer();
+        return;
+      }
+      if (document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) return;
+      const apiScript = document.createElement("script");
+      apiScript.src = "https://www.youtube.com/iframe_api";
+      apiScript.async = true;
+      document.head.appendChild(apiScript);
+    })();
+
+    function toggleHeroShowreelSound() {
+      const button = document.getElementById("heroShowreelSoundButton");
+      if (!button) return;
+
+      heroShowreelSoundOn = !heroShowreelSoundOn;
+      if (heroShowreelYTReady && heroShowreelYTPlayer) {
+        if (heroShowreelSoundOn) {
+          heroShowreelYTPlayer.unMute();
+          heroShowreelYTPlayer.setVolume(100);
+          heroShowreelYTPlayer.playVideo();
+        } else {
+          heroShowreelYTPlayer.mute();
+        }
+      } else {
+        const frame = document.getElementById("heroShowreelPlayer");
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage(
+            JSON.stringify({ event: "command", func: heroShowreelSoundOn ? "unMute" : "mute", args: [] }),
+            "https://www.youtube-nocookie.com"
+          );
+        }
+      }
+      updateHeroShowreelSoundButton();
     }
 
     function closeVideo(event) {
