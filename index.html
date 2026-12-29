@@ -87,7 +87,7 @@
       href="https://fonts.gstatic.com"
       crossorigin /><link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-      rel="stylesheet" /><link rel="stylesheet" href="styles.css?v=20261228-72" /></head
+      rel="stylesheet" /><link rel="stylesheet" href="styles.css?v=20261229-73" /></head
   ><body
     ><header class="site-header"
       ><div class="header-glass"
@@ -143,24 +143,31 @@
           ><div class="hero-showreel"
             ><div class="hero-showreel-tilt" id="heroShowreelTilt"
               ><div class="hero-showreel-card"
-                ><div
-                  class="hero-showreel-media"
-                  onclick="openVideo('yKCNUTSjrXQ')"
-                  role="button"
-                  aria-label="Voir le Showreel 2026"
-                  ><video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
-                    ><source src="Showreel_2026_10S.mp4" type="video/mp4" /></video></div
+                ><div class="hero-showreel-media"
+                  aria-label="Showreel 2026 en lecture automatique"
+                  ><iframe
+                    id="heroShowreelPlayer"
+                    src="https://www.youtube-nocookie.com/embed/yKCNUTSjrXQ?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=yKCNUTSjrXQ&amp;controls=0&amp;modestbranding=1&amp;rel=0&amp;playsinline=1&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fguillaumefaucompre.fr"
+                    title="Showreel 2026 — Guillaume Faucompré"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    loading="eager"
+                  ></iframe></div
                 ><div class="hero-showreel-action"
                   ><button
                     type="button"
+                    id="heroShowreelSoundButton"
                     class="showreel-button showreel-hot"
-                    onclick="event.stopPropagation(); openVideo('yKCNUTSjrXQ')"
+                    onclick="toggleHeroShowreelSound()"
+                    aria-label="Activer le son du showreel"
+                    aria-pressed="false"
                     ><span class="showreel-hot-dot"></span
-                    ><span class="showreel-hot-text"> SHOWREEL 2026 </span
+                    ><span class="showreel-hot-text"> ACTIVER LE SON </span
                     ><span class="showreel-hot-arrow" aria-hidden="true"
                       ><svg viewBox="0 0 24 24">
-                        <path d="M7 17L17 7" />
-                        <path d="M9 7h8v8" /></svg></span></button></div></div></div></div></div
+                        <path d="M4 10v4h4l5 4V6l-5 4H4" />
+                        <path d="M16 9l5 6" />
+                        <path d="M21 9l-5 6" /></svg></span></button></div></div></div></div></div
         ><button class="scroll-indicator" onclick="scrollToNewDrop()" aria-label="Voir THE FEED"
           ><span class="scroll-frame"
             ><svg class="scroll-liquid" viewBox="0 0 30 54" aria-hidden="true">
@@ -198,17 +205,7 @@
             ><span class="scroll-line"></span></span
           ><span class="scroll-label"> Scroll </span></button
         ></section
-      ><button
-        class="floating-showreel"
-        id="floatingShowreel"
-        type="button"
-        onclick="openVideo('yKCNUTSjrXQ')"
-        aria-label="Voir le Showreel 2026"
-        ><span class="floating-showreel-dot"></span><span>Showreel 2026</span
-        ><span class="floating-showreel-arrow" aria-hidden="true"
-          ><svg viewBox="0 0 24 24">
-            <path d="M7 17L17 7" />
-            <path d="M9 7h8v8" /></svg></span></button
+      >
       ><section class="new-drop" id="new-drop" aria-label="THE FEED — contenus Instagram"
         ><div class="section-kicker"
           ><span class="section-kicker-index">02</span><span class="section-kicker-line"></span></div
@@ -502,5 +499,5 @@
             allow="autoplay; encrypted-media; picture-in-picture"
             allowfullscreen
           ></iframe></div></div></div
-    ><script src="ui-v6.js?v=20261228-61"></script></body
+    ><script src="ui-v6.js?v=20261229-62"></script></body
 ></html>
