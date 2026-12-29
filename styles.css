@@ -1186,54 +1186,33 @@ img,video,svg{
 }
 
 
-/* Subtle interactive technical grid — kept behind the page content. */
-body{
-  --grid-size:52px;
+/* Global grid overlay and mouse spotlight. */
+:root{
   --grid-pointer-x:-1000px;
   --grid-pointer-y:-1000px;
-  background-color:#050505;
-  background-image:
-    radial-gradient(circle 190px at var(--grid-pointer-x) var(--grid-pointer-y),rgba(255,255,255,.055),rgba(255,43,43,.018) 48%,transparent 100%),
-    radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) 1px,transparent 1.7px),
-    linear-gradient(rgba(255,255,255,.027) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.027) 1px,transparent 1px);
-  background-size:auto, var(--grid-size) var(--grid-size),var(--grid-size) var(--grid-size),var(--grid-size) var(--grid-size);
-  background-attachment:fixed;
 }
-@media (hover:none), (pointer:coarse){
-  body{
-    background-image:
-      radial-gradient(circle at 1px 1px,rgba(255,255,255,.085) 1px,transparent 1.7px),
-      linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:var(--grid-size) var(--grid-size);
-    background-attachment:fixed;
-  }
+body{
+  background-image:none !important;
 }
-
-
-/* Extend the subtle grid over every section, including sections with opaque backgrounds. */
-body::after{
+html::after{
   content:"";
   position:fixed;
   inset:0;
-  z-index:900;
+  z-index:99999;
   pointer-events:none;
-  opacity:.72;
-  mix-blend-mode:screen;
   background-image:
-    radial-gradient(circle 190px at var(--grid-pointer-x,-1000px) var(--grid-pointer-y,-1000px),rgba(255,255,255,.065),rgba(255,43,43,.022) 48%,transparent 100%),
-    radial-gradient(circle at 1px 1px,rgba(255,255,255,.105) 1px,transparent 1.7px),
-    linear-gradient(rgba(255,255,255,.029) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.029) 1px,transparent 1px);
+    radial-gradient(circle 230px at var(--grid-pointer-x) var(--grid-pointer-y),rgba(255,255,255,.085) 0%,rgba(255,255,255,.035) 42%,transparent 100%),
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.095) 1px,transparent 1.7px),
+    linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
   background-size:auto,52px 52px,52px 52px,52px 52px;
 }
 @media (hover:none), (pointer:coarse){
-  body::after{
+  html::after{
     background-image:
-      radial-gradient(circle at 1px 1px,rgba(255,255,255,.085) 1px,transparent 1.7px),
-      linear-gradient(rgba(255,255,255,.024) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.024) 1px,transparent 1px);
+      radial-gradient(circle at 1px 1px,rgba(255,255,255,.075) 1px,transparent 1.7px),
+      linear-gradient(rgba(255,255,255,.021) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.021) 1px,transparent 1px);
     background-size:52px 52px;
   }
 }
