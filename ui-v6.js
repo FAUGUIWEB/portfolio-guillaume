@@ -843,21 +843,22 @@ const modal =
 })();
 
 
-/* Desktop mouse spotlight for the background grid. */
+/* Track the mouse globally for the fixed background spotlight. */
 (() => {
+  const root = document.documentElement;
   let queued = false;
-  let pointerX = -1000;
-  let pointerY = -1000;
-  const root = document.body;
+  let x = -1000;
+  let y = -1000;
 
-  document.addEventListener("mousemove", event => {
-    pointerX = event.clientX;
-    pointerY = event.clientY;
+  window.addEventListener("pointermove", event => {
+    if (event.pointerType && event.pointerType !== "mouse") return;
+    x = event.clientX;
+    y = event.clientY;
     if (queued) return;
     queued = true;
     requestAnimationFrame(() => {
-      root.style.setProperty("--grid-pointer-x", pointerX + "px");
-      root.style.setProperty("--grid-pointer-y", pointerY + "px");
+      root.style.setProperty("--grid-pointer-x", x + "px");
+      root.style.setProperty("--grid-pointer-y", y + "px");
       queued = false;
     });
   }, { passive: true });
