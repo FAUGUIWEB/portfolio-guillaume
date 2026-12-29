@@ -843,28 +843,3 @@ const modal =
 })();
 
 
-/* Track the mouse globally for the fixed background spotlight. */
-(() => {
-  const root = document.documentElement;
-  let queued = false;
-  let x = -1000;
-  let y = -1000;
-
-  window.addEventListener("pointermove", event => {
-    if (event.pointerType && event.pointerType !== "mouse") return;
-    x = event.clientX;
-    y = event.clientY;
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      root.style.setProperty("--grid-pointer-x", x + "px");
-      root.style.setProperty("--grid-pointer-y", y + "px");
-      queued = false;
-    });
-  }, { passive: true });
-
-  window.addEventListener("blur", () => {
-    root.style.setProperty("--grid-pointer-x", "-1000px");
-    root.style.setProperty("--grid-pointer-y", "-1000px");
-  });
-})();
