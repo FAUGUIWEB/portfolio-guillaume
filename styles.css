@@ -1130,3 +1130,6 @@ img,video,svg{
 
 /* Header showreel: embedded full video, autoplay muted until the visitor enables sound. */
 .hero-showreel-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;}
+
+/* Header showreel: remove the dark tint over the video image. */
+.hero-showreel-media::after{background:none!important;}
