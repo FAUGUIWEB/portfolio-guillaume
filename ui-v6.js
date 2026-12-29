@@ -841,3 +841,31 @@ const modal =
     if (!frame) frame = requestAnimationFrame(animate);
   }, { passive: false, capture: true });
 })();
+
+
+/* Desktop-only pointer reveal for the background grid. */
+(() => {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let queued = false;
+  let pointerX = -1000;
+  let pointerY = -1000;
+  const root = document.body;
+
+  document.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse") return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      root.style.setProperty("--grid-pointer-x", pointerX + "px");
+      root.style.setProperty("--grid-pointer-y", pointerY + "px");
+      queued = false;
+    });
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    root.style.setProperty("--grid-pointer-x", "-1000px");
+    root.style.setProperty("--grid-pointer-y", "-1000px");
+  });
+})();
