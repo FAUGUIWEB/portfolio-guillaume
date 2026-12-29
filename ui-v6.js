@@ -843,16 +843,14 @@ const modal =
 })();
 
 
-/* Desktop-only pointer reveal for the background grid. */
+/* Desktop mouse spotlight for the background grid. */
 (() => {
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   let queued = false;
   let pointerX = -1000;
   let pointerY = -1000;
   const root = document.body;
 
-  document.addEventListener("pointermove", event => {
-    if (event.pointerType !== "mouse") return;
+  document.addEventListener("mousemove", event => {
     pointerX = event.clientX;
     pointerY = event.clientY;
     if (queued) return;
@@ -864,7 +862,7 @@ const modal =
     });
   }, { passive: true });
 
-  document.addEventListener("pointerleave", () => {
+  window.addEventListener("blur", () => {
     root.style.setProperty("--grid-pointer-x", "-1000px");
     root.style.setProperty("--grid-pointer-y", "-1000px");
   });
