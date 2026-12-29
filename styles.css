@@ -1210,3 +1210,30 @@ body{
     background-attachment:fixed;
   }
 }
+
+
+/* Extend the subtle grid over every section, including sections with opaque backgrounds. */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:900;
+  pointer-events:none;
+  opacity:.72;
+  mix-blend-mode:screen;
+  background-image:
+    radial-gradient(circle 190px at var(--grid-pointer-x,-1000px) var(--grid-pointer-y,-1000px),rgba(255,255,255,.065),rgba(255,43,43,.022) 48%,transparent 100%),
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.105) 1px,transparent 1.7px),
+    linear-gradient(rgba(255,255,255,.029) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.029) 1px,transparent 1px);
+  background-size:auto,52px 52px,52px 52px,52px 52px;
+}
+@media (hover:none), (pointer:coarse){
+  body::after{
+    background-image:
+      radial-gradient(circle at 1px 1px,rgba(255,255,255,.085) 1px,transparent 1.7px),
+      linear-gradient(rgba(255,255,255,.024) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.024) 1px,transparent 1px);
+    background-size:52px 52px;
+  }
+}
