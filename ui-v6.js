@@ -22,8 +22,6 @@ const modal =
     }
 
     let heroShowreelSoundOn = false;
-    let heroShowreelYTPlayer = null;
-    let heroShowreelYTReady = false;
 
     function updateHeroShowreelSoundButton() {
       const button = document.getElementById("heroShowreelSoundButton");
@@ -34,57 +32,15 @@ const modal =
       button.setAttribute("aria-pressed", String(heroShowreelSoundOn));
     }
 
-    function initHeroShowreelPlayer() {
-      const frame = document.getElementById("heroShowreelPlayer");
-      if (!frame || !window.YT || !window.YT.Player || heroShowreelYTPlayer) return;
-      heroShowreelYTPlayer = new window.YT.Player("heroShowreelPlayer", {
-        events: {
-          onReady: function(event) {
-            heroShowreelYTReady = true;
-            event.target.mute();
-            event.target.playVideo();
-            if (heroShowreelSoundOn) event.target.unMute();
-          }
-        }
-      });
-    }
-
-    window.onYouTubeIframeAPIReady = initHeroShowreelPlayer;
-
-    (function loadHeroShowreelAPI() {
-      if (window.YT && window.YT.Player) {
-        initHeroShowreelPlayer();
-        return;
-      }
-      if (document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) return;
-      const apiScript = document.createElement("script");
-      apiScript.src = "https://www.youtube.com/iframe_api";
-      apiScript.async = true;
-      document.head.appendChild(apiScript);
-    })();
-
     function toggleHeroShowreelSound() {
       const button = document.getElementById("heroShowreelSoundButton");
-      if (!button) return;
+      const frame = document.getElementById("heroShowreelPlayer");
+      if (!button || !frame) return;
 
       heroShowreelSoundOn = !heroShowreelSoundOn;
-      if (heroShowreelYTReady && heroShowreelYTPlayer) {
-        if (heroShowreelSoundOn) {
-          heroShowreelYTPlayer.unMute();
-          heroShowreelYTPlayer.setVolume(100);
-          heroShowreelYTPlayer.playVideo();
-        } else {
-          heroShowreelYTPlayer.mute();
-        }
-      } else {
-        const frame = document.getElementById("heroShowreelPlayer");
-        if (frame && frame.contentWindow) {
-          frame.contentWindow.postMessage(
-            JSON.stringify({ event: "command", func: heroShowreelSoundOn ? "unMute" : "mute", args: [] }),
-            "https://www.youtube-nocookie.com"
-          );
-        }
-      }
+      const mute = heroShowreelSoundOn ? 0 : 1;
+      frame.src = "https://www.youtube.com/embed/yKCNUTSjrXQ?autoplay=1&mute=" + mute +
+        "&loop=1&playlist=yKCNUTSjrXQ&controls=0&modestbranding=1&rel=0&playsinline=1";
       updateHeroShowreelSoundButton();
     }
 
