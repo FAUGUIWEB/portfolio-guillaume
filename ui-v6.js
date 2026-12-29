@@ -27,7 +27,13 @@ const modal =
       const button = document.getElementById("heroShowreelSoundButton");
       if (!button) return;
       const label = button.querySelector(".showreel-hot-text");
+      const icon = button.querySelector(".showreel-hot-arrow");
       if (label) label.textContent = heroShowreelSoundOn ? "COUPER LE SON" : "ACTIVER LE SON";
+      if (icon) {
+        icon.innerHTML = heroShowreelSoundOn
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>';
+      }
       button.setAttribute("aria-label", heroShowreelSoundOn ? "Couper le son du showreel" : "Activer le son du showreel");
       button.setAttribute("aria-pressed", String(heroShowreelSoundOn));
     }
