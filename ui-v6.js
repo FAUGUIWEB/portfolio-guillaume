@@ -45,8 +45,8 @@ const modal =
 
       heroShowreelSoundOn = !heroShowreelSoundOn;
       const mute = heroShowreelSoundOn ? 0 : 1;
-      frame.src = "https://www.youtube.com/embed/yKCNUTSjrXQ?autoplay=1&mute=" + mute +
-        "&loop=1&playlist=yKCNUTSjrXQ&controls=0&modestbranding=1&rel=0&playsinline=1";
+      frame.src = "https://www.youtube.com/embed/x0r-CVLymMw?autoplay=1&mute=" + mute +
+        "&loop=1&playlist=x0r-CVLymMw&controls=0&modestbranding=1&rel=0&playsinline=1";
       updateHeroShowreelSoundButton();
     }
 
