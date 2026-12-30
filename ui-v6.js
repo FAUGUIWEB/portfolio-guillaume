@@ -50,6 +50,40 @@ const modal =
       updateHeroShowreelSoundButton();
     }
 
+    // Pause and mute the inline Showreel when it is mostly outside the viewport.
+    const heroShowreelFrame = document.getElementById("heroShowreelPlayer");
+    let heroShowreelInView = true;
+    let heroShowreelPausedByVisibility = false;
+
+    function setHeroShowreelPlayback(shouldPlay) {
+      if (!heroShowreelFrame) return;
+      if (!shouldPlay) {
+        if (heroShowreelPausedByVisibility) return;
+        heroShowreelPausedByVisibility = true;
+        heroShowreelSoundOn = false;
+        heroShowreelFrame.src = "https://www.youtube.com/embed/x0r-CVLymMw?autoplay=0&mute=1&loop=1&playlist=x0r-CVLymMw&controls=0&modestbranding=1&rel=0&playsinline=1";
+        updateHeroShowreelSoundButton();
+        return;
+      }
+      if (!heroShowreelPausedByVisibility) return;
+      heroShowreelPausedByVisibility = false;
+      heroShowreelSoundOn = false;
+      heroShowreelFrame.src = "https://www.youtube.com/embed/x0r-CVLymMw?autoplay=1&mute=1&loop=1&playlist=x0r-CVLymMw&controls=0&modestbranding=1&rel=0&playsinline=1";
+      updateHeroShowreelSoundButton();
+    }
+
+    if (heroShowreelFrame && "IntersectionObserver" in window) {
+      const heroShowreelObserver = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        heroShowreelInView = Boolean(entry && entry.isIntersecting && entry.intersectionRatio >= 0.2);
+        setHeroShowreelPlayback(heroShowreelInView && !document.hidden);
+      }, { threshold: [0, 0.2] });
+      heroShowreelObserver.observe(heroShowreelFrame.closest(".hero-showreel") || heroShowreelFrame);
+      document.addEventListener("visibilitychange", () => {
+        setHeroShowreelPlayback(heroShowreelInView && !document.hidden);
+      });
+    }
+
     function closeVideo(event) {
 
       if (
